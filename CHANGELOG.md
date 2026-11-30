@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 2026-11-30 15:32:39 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261130-153233
+
+Package Name: qaas.runner
+Version: 4.9.0 -> 4.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/46450913849
+
+Package Name: qaas.runner.assertions
+Version: 4.9.0 -> 4.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/46450913849
+
+Package Name: qaas.runner.infrastructure
+Version: 4.9.0 -> 4.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/46450913849
+
+Package Name: qaas.runner.sessions
+Version: 4.9.0 -> 4.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/46450913849
+
+Package Name: qaas.runner.storage
+Version: 4.9.0 -> 4.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/46450913849
+
 ## 2026-11-04 10:52:01 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261104-105155
 
 Package Name: qaas.framework.configurations

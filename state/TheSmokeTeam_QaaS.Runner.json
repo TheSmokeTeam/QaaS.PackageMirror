@@ -1,8 +1,8 @@
 {
   "repository": "TheSmokeTeam/QaaS.Runner",
-  "tag": "4.9.0",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/41815714751",
-  "runId": "41815714751",
+  "tag": "4.10.0",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/46448589668",
+  "runId": "46448589668",
   "packages": [
     {
       "name": "allure.commons",
@@ -502,23 +502,23 @@
     },
     {
       "name": "qaas.runner",
-      "version": "4.9.0"
+      "version": "4.10.0"
     },
     {
       "name": "qaas.runner.assertions",
-      "version": "4.9.0"
+      "version": "4.10.0"
     },
     {
       "name": "qaas.runner.infrastructure",
-      "version": "4.9.0"
+      "version": "4.10.0"
     },
     {
       "name": "qaas.runner.sessions",
-      "version": "4.9.0"
+      "version": "4.10.0"
     },
     {
       "name": "qaas.runner.storage",
-      "version": "4.9.0"
+      "version": "4.10.0"
     },
     {
       "name": "rabbitmq.client",

@@ -1,8 +1,8 @@
 {
   "repository": "TheSmokeTeam/QaaS.Runner",
   "tag": "4.10.0",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/46448589668",
-  "runId": "46448589668",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/46502761140",
+  "runId": "46502761140",
   "packages": [
     {
       "name": "allure.commons",

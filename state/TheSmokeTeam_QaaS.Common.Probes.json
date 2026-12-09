@@ -1,8 +1,8 @@
 {
   "repository": "TheSmokeTeam/QaaS.Common.Probes",
-  "tag": "1.5.7",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Common.Probes/actions/runs/38748594580",
-  "runId": "38748594580",
+  "tag": "1.6.0",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Common.Probes/actions/runs/48325702474",
+  "runId": "48325702474",
   "packages": [
     {
       "name": "awssdk.core",
@@ -430,7 +430,7 @@
     },
     {
       "name": "qaas.common.probes",
-      "version": "1.5.7"
+      "version": "1.6.0"
     },
     {
       "name": "qaas.framework.configurations",

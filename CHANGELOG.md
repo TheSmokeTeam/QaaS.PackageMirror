@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-09 14:41:35 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261209-144131
+
+Package Name: qaas.common.probes
+Version: 1.5.7 -> 1.6.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48326318559
+
 ## 2026-11-30 15:32:39 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261130-153233
 
 Package Name: qaas.runner

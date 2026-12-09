@@ -586,6 +586,17 @@
     },
     {
       "hookKind": "probe",
+      "title": "OsPodEndpointHealth",
+      "docsSlug": "OsPodEndpointHealth",
+      "selectorNames": [
+        "OsPodEndpointHealth"
+      ],
+      "configurationTitle": "OsPodEndpointHealth",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/31/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
       "title": "OsRestartPods",
       "docsSlug": "OsRestartPods",
       "selectorNames": [
@@ -593,7 +604,7 @@
       ],
       "configurationTitle": "OsRestartPods",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/31/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/32/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -604,7 +615,7 @@
       ],
       "configurationTitle": "OsScaleDeploymentPods",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/32/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/33/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -615,7 +626,7 @@
       ],
       "configurationTitle": "OsScaleStatefulSetPods",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/33/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/34/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -626,7 +637,7 @@
       ],
       "configurationTitle": "OsUpdateDeploymentImage",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/34/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/35/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -637,7 +648,7 @@
       ],
       "configurationTitle": "OsUpdateDeploymentResources",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/35/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/36/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -648,7 +659,7 @@
       ],
       "configurationTitle": "OsUpdateStatefulSetImage",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/36/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/37/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -659,7 +670,7 @@
       ],
       "configurationTitle": "OsUpdateStatefulSetResources",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/37/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/38/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -670,7 +681,7 @@
       ],
       "configurationTitle": "PostgreSqlDataBaseTablesTruncate",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/38/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/39/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -681,7 +692,7 @@
       ],
       "configurationTitle": "PurgeRabbitMqQueues",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/39/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/40/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -692,7 +703,7 @@
       ],
       "configurationTitle": "UploadRabbitMqDefinitions",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/40/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/41/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -703,7 +714,7 @@
       ],
       "configurationTitle": "UpsertRabbitMqPermissions",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/41/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/42/properties/ProbeConfiguration"
     }
   ]
 }

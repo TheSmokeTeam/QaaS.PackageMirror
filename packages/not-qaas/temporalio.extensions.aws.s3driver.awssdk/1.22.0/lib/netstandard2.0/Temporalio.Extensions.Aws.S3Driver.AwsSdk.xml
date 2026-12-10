@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Temporalio.Extensions.Aws.S3Driver.AwsSdk</name>
+    </assembly>
+    <members>
+        <member name="T:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient">
+            <summary>
+            <see cref="T:Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient" /> backed by an <see cref="T:Amazon.S3.IAmazonS3" /> from the
+            official AWS SDK.
+            </summary>
+            <remarks>
+            WARNING: This API is experimental and may change in the future.
+            </remarks>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient.#ctor(Amazon.S3.IAmazonS3)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient" /> class.
+            </summary>
+            <param name="client">AWS S3 client to make requests with.</param>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient.PutObjectAsync(System.String,System.String,System.Byte[],System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient.ObjectExistsAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient.GetObjectAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.AwsSdk.AwsSdkS3StorageDriverClient.Describe">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

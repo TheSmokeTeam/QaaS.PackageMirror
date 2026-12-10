@@ -1,5 +1,75 @@
 # CHANGELOG
 
+## 2026-12-10 09:28:30 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261210-092823
+
+Package Name: nexusrpc
+Version: none -> 0.5.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.configurations
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.executions
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.infrastructure
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.policies
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.protocols
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.providers
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.sdk
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.framework.serialization
+Version: 1.8.1 -> 1.9.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.runner
+Version: 4.10.0 -> 4.11.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.runner.assertions
+Version: 4.10.0 -> 4.11.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.runner.infrastructure
+Version: 4.10.0 -> 4.11.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.runner.sessions
+Version: 4.10.0 -> 4.11.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: qaas.runner.storage
+Version: 4.10.0 -> 4.11.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: temporalio
+Version: none -> 1.22.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: temporalio.extensions.aws.s3driver
+Version: none -> 1.22.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
+Package Name: temporalio.extensions.aws.s3driver.awssdk
+Version: none -> 1.22.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48514108017
+
 ## 2026-12-09 14:41:35 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261209-144131
 
 Package Name: qaas.common.probes

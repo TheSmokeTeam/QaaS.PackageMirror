@@ -1,0 +1,800 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>QaaS.Framework.Protocols</name>
+    </assembly>
+    <members>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Elastic.BaseElasticIndices">
+            <summary>
+            Base elastic indices configurations relevant to any action related to elasticsearch indices
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Elastic.ElasticIndicesRegex">
+            <summary>
+            Configuration for elastic indices including math pattern to filter out irrelevant documents
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Http.JwtAlgorithms">
+            <summary>
+            Types of available Jwt Algorithms for usage
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Kafka.KafkaCommitMode">
+            <summary>Controls persistence of received offsets, not downstream processing acknowledgements.</summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.Kafka.KafkaCommitMode.PerMessage">
+            <summary>Synchronous commit for every received record.</summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.Kafka.KafkaCommitMode.Batched">
+            <summary>Commit receipt offsets in batches, on idle reads and on orderly disconnect/revocation.</summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Redis.RedisDataType">
+            <summary>
+            Enum that defines the possible redis sending types, supported by the qaas
+            </summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3BucketReaderConfig.StreamResults">
+            <summary>Controls whether bodies are downloaded during result enumeration.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3BucketReaderConfig.MaxConcurrentDownloads">
+            <summary>
+            Maximum number of objects downloaded in each ordered consumer window.
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum">
+            <summary>
+            S3 Storage Class Definitions Enum
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.DeepArchive">
+            <summary>
+            S3 Glacier Deep Archive provides secure, durable object storage class for long term data archival.
+            It is the ideal storage class to make an archival, durable copy of data that rarely, if ever, needs to be accessed.
+            It can be used as an offline backup for their most important data assets and to meet long-term retention needs.
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.Glacier">
+            <summary>
+            The GLACIER storage is for object that are stored in Amazon Glacier.
+            This storage class is for objects that are for archival purpose and
+            get operations are rare.
+            <para></para>
+            Durability 99.999999999%
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.GlacierInstantRetrieval">
+            <summary>Constant GLACIER_IR for ObjectStorageClass</summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.IntelligentTiering">
+            <summary>
+            IntelligentTiering makes it easy to lower your overall cost of storage by automatically placing data in the storage
+            class that best matches the access patterns for the storage. With IntelligentTiering, you don’t need to define
+            and manage individual policies for lifecycle data management or write code to transition objects
+            between storage classes. Instead, you can use IntelligentTiering to manage transitions between Standard and
+            S-IA without writing any application code. IntelligentTiering also manages transitions automatically to
+            Glacier for long term archive in addition to S3 storage classes.
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.OneZoneInfrequentAccess">
+            <summary>
+            The ONEZONE_IA storage is for infrequently accessed objects. It is similiar to STANDARD_IA, but
+            only stores object data within one Availablity Zone in a given region.
+            <para></para>
+            Durability 99.999999999%; Availability 99% over a given year.
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.Outposts">
+            <summary>
+            The OUTPOSTS storage class for objects stored in a S3 Outpost
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.ReducedRedundancy">
+            <summary>
+            REDUCED_REDUNDANCY provides the same availability as standard, but at a lower durability.
+            <para></para>
+            Durability 99.99%; Availability 99.99% over a given year.
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.Standard">
+            <summary>
+            The STANDARD storage class, which is the default
+            storage class for S3.
+            <para></para>
+            Durability 99.999999999%; Availability 99.99% over a given year.
+            </summary>
+        </member>
+        <member name="F:QaaS.Framework.Protocols.ConfigurationObjects.S3.S3StorageClassEnum.StandardInfrequentAccess">
+            <summary>
+            The STANDARD_IA storage is for infrequently accessed objects.
+            This storage class is for objects that are long-lived and less frequently accessed,
+            like backups and older data.
+            <para></para>
+            Durability 99.999999999%; Availability 99.9% over a given year.
+            </summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Sql.SqlConfig.ColumnTypes">
+            <summary>
+            Optional SQL type expressions keyed by column name. Explicit types bypass automatic
+            date and UDT inference during insertion. In singular sends, unmapped columns use inference
+            unless ParameterizeRows is true. Typed chunk sends bind all values as parameters.
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTlsCertificatesConfig">
+            <summary>Supplies PEM files for an optional private trust bundle or a mutual TLS client identity.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTlsCertificatesConfig.ServerRootCaPath">
+            <summary>Gets or sets the PEM trust bundle. Omitting it selects the SDK system trust anchors.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTlsCertificatesConfig.ClientCertificatePath">
+            <summary>Gets or sets the PEM client certificate chain sent during mutual TLS authentication.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTlsCertificatesConfig.ClientPrivateKeyPath">
+            <summary>Gets or sets the PEM private key matching the client certificate.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTlsCertificatesConfig.Validate(System.ComponentModel.DataAnnotations.ValidationContext)">
+            <summary>Requires a certificate and a private key together when configuring a client identity.</summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig">
+            <summary>Starts one named standalone activity per transaction input and waits for its result.</summary>
+            <remarks>The customer worker must register the activity and poll the configured queue in the same namespace.</remarks>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.TargetHost">
+            <summary>Gets or sets the Temporal service address in host:port form.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.Namespace">
+            <summary>Gets or sets the namespace in which the worker polls.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.TaskQueue">
+            <summary>Gets or sets the worker task queue to which Temporal dispatches the activity.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.ActivityName">
+            <summary>Gets or sets the activity name as registered by the worker.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.ScheduleToCloseTimeoutMs">
+            <summary>Gets or sets the maximum time from scheduling until the activity reaches a final outcome.</summary>
+            <remarks>Temporal enforces this budget across queueing and retries. Runner applies its own local wait timeout.</remarks>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.Tls">
+            <summary>Gets or sets whether to use TLS with hostname verification and system trust by default.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.TlsCertificates">
+            <summary>Gets or sets PEM files for a private trust bundle or a mutual TLS client identity.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.S3">
+            <summary>Gets or sets the external storage configuration used for large arguments and results.</summary>
+            <remarks>The worker needs a compatible Temporal data converter and read/write access to the same bucket.</remarks>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig.Validate(System.ComponentModel.DataAnnotations.ValidationContext)">
+            <summary>Prevents certificate settings from being ignored on a plaintext connection.</summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalS3Config">
+            <summary>Configures the S3 client used by Temporal to offload and retrieve large payloads.</summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalS3Config.Region">
+            <summary>Gets or sets an explicit AWS signing region for the configured S3 endpoint.</summary>
+            <remarks>Required when external storage is configured. The client signs requests with this value.</remarks>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Extentions.S3Extentions">
+            <summary>
+            Extensions to the available operations on s3
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Extentions.S3Extentions.RunS3OperationWithRetryMechanism``1(System.Func{``0},System.String,System.Nullable{System.Int32},Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Runs any s3 operation with a retry mechanism that handles the too many requests exception
+            </summary>
+            <param name="s3OperationWithParameters"> A function that performs an s3 operation and returns
+            the result of the operation</param>
+            <param name="operationDescription"> The description of the operation,
+            used for a log incase the operation does need a retry</param>
+            <param name="maxRetryCount"> The maximum amount of retries when not successful,
+            if no value is given there is no maximum amount and it can retry forever </param>
+            <param name="logger"> The logger to log with </param>
+            <typeparam name="T"> The return type of the given function </typeparam>
+            <returns> The return value the given function returns </returns>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.ReadProjection">
+            <summary>Server-side projection; omitted configuration selects all columns.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetJsonEnumerableFromQuery(System.String,System.Int32,System.String[])">
+            <summary>
+            Query an sql table and save the result in a json enumerable where every item is a row in the table
+            </summary>
+            <param name="queryCommand"> The query to execute to get the table </param>
+            <param name="commandTimeoutSeconds">The wait time (in seconds) before terminating the attempt to
+            execute a read sql command and generating an error</param>
+            <param name="columnsToIgnore">The columns to ignore in the sql query results, if no columns are given
+            doesn't ignore any columns</param>
+            <returns>The result of the query </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.RowInsertIntoTable(System.Data.DataTable)">
+            <summary>
+            Inserts the datatable to the database using INSERT INTO command and executes it one by one.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.InsertChunkToTable(System.Data.DataTable)">
+            <summary>
+            Inserts a chunk of data to the desired SQL table
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.InsertTypedChunkToTable(System.Data.DataTable)">
+            <summary>
+            Inserts explicitly typed chunks with parameters for every value.
+            Unmapped values are bound as data without date or UDT expression inference.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetSqlParameterExpression(System.Data.IDbDataParameter,System.String)">
+            <summary>Provider-specific typed binding can replace a generic SQL CAST (for example Oracle LOBs).</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.CreateDbCommand">
+            <summary>
+            Creates the db command object used to execute the query on the db
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.ExecuteReader(System.Data.IDbCommand)">
+            <summary>
+            Executes a db reader for the given command.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetTableQueryArrangedByInsertionTimeFieldAsc">
+            <summary>
+            Returns a string of an sql query to get the table by from user configurations by the insertion time field asc
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetTableQueryWithoutRegardToInsertionTimeField">
+            <summary>
+            Returns a string of an sql query to get the table by from user configurations without using the insertion time field
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetLatestTableRowQuery">
+            <summary>
+            Returns a string of an sql query to get the most recently changed/inserted row in the table
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetValueFromReader(System.Data.IDataRecord,System.Int32)">
+            <summary>
+            A function that gets a value from a specific columns from a db data reader as a generic object
+            </summary>
+            <param name="reader"> The db reader </param>
+            <param name="col"> The column to get the value from </param>
+            <returns> The value in the column as an object </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.WaitUntilReadTimeoutIsReached(System.TimeSpan)">
+            <summary>
+            Waits until a period of time the length of the configured timeout has passed since the last message
+            received in the database
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetNumberOfMilliSecondsPassedSinceLastTableChange">
+            <summary>
+            Returns the number of milliseconds that have passed since the last table change, if no table change was ever
+            made or the latest table change time could not be found return null
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetDateTimeFromDateTimeField(System.Text.Json.Nodes.JsonObject)">
+            <summary>
+            Gets a datetime object from the date time field in a row of the table (represented as json)
+            </summary>
+            <param name="row"> The row to get the datetime from </param>
+            <returns> A datetime object with the same date as the datetime field in the given row </returns>
+            <exception cref="T:System.InvalidOperationException"> Raises exception if it could not parse the
+            insertion time field to datetime or could not find the insertion time field value </exception>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetParsedSqlParameter(System.Object,System.String,System.Data.IDbCommand)">
+            <summary>
+            Parse string by data type to suit Sql query
+            </summary>
+            <param name="value">Value to parse</param>
+            <returns>Parsed value</returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.BaseSqlProtocol`1.GetTimeFieldSqlFormat(System.DateTime)">
+            <summary>
+            Parses the datetime value to suit sql query
+            </summary>
+            <param name="time"> Generated datetime value to send </param>
+            <returns> The datetime as string to suit sql query </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.#ctor(QaaS.Framework.Protocols.ConfigurationObjects.Elastic.ElasticReaderConfig,QaaS.Framework.SDK.Session.DataFilter,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Constructor that requires Elasticsearch reader configuration.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.#ctor(QaaS.Framework.Protocols.ConfigurationObjects.Elastic.ElasticIndicesRegex,QaaS.Framework.SDK.Session.DataFilter,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Constructor that requires Elasticsearch any indices regex configuration.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.#ctor(QaaS.Framework.Protocols.ConfigurationObjects.Elastic.ElasticSenderConfig,QaaS.Framework.SDK.Session.DataFilter,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Constructor that requires Elasticsearch sender configuration.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.#ctor(QaaS.Framework.Protocols.ConfigurationObjects.Elastic.BaseElasticConfig,System.String,QaaS.Framework.SDK.Session.DataFilter,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Constructor that requires Elasticsearch indices configuration <see cref="T:QaaS.Framework.Protocols.ConfigurationObjects.Elastic.BaseElasticConfig"/> inherited object,
+            for example - <inheritdoc cref="T:QaaS.Framework.Protocols.ConfigurationObjects.Elastic.ElasticReaderConfig"/> or <inheritdoc cref="T:QaaS.Framework.Protocols.ConfigurationObjects.Elastic.ElasticIndicesRegex"/>.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.#ctor(Nest.IElasticClient,QaaS.Framework.SDK.Session.DataFilter,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Constructs protocol object using existing Elastic connection representative object.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.ScrollRead(System.Func{Nest.ISearchResponse{System.Object}})">
+            <summary>
+            Reads data from the elastic indices using the elastic `scroll` method for consuming large amounts of data
+            </summary>
+            <param name="scrollRequest"> The initial request to open the scroll against the elastic </param>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.GetNumberOfMilliSecondsPassedSinceLastInsertionToElasticIndexPattern">
+            <summary>
+            Returns the number of milliseconds that have passed since the last insertion to the configured
+            elasticsearch index pattern
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.WaitUntilConsumptionTimeoutIsReached(System.TimeSpan)">
+            <summary>
+            Waits until a period of time the length of the configured timeout has passed since the last insertion to
+            the elasticsearch pattern
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.ElasticProtocol.GetIndexNames(System.String)">
+            <summary>
+            Returns all the indexes relevant to the configured index pattern
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Protocols.Factories.FetcherFactory">
+            <summary>
+            Factory class responsible for creating fetcher instances based on configuration types.
+            Provides methods to create fetcher instances for different data sources.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.Factories.FetcherFactory.CreateFetcher(QaaS.Framework.Protocols.ConfigurationObjects.IFetcherConfig,Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Creates a fetcher instance based on the provided configuration type.
+            </summary>
+            <param name="type">The fetcher configuration that determines the type of fetcher to create</param>
+            <param name="logger">Logger instance for logging operations and errors</param>
+            <returns>An instance of IFetcher configured according to the provided configuration</returns>
+            <exception cref="T:System.InvalidOperationException">Thrown when the provided configuration type is not supported or recognized</exception>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Protocols.Factories.ReaderFactory">
+            <summary>
+            Factory class responsible for creating reader instances based on configuration types.
+            Provides methods to create both chunkable readers and singular readers.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.Factories.ReaderFactory.CreateReader(QaaS.Framework.Protocols.ConfigurationObjects.IReaderConfig,Microsoft.Extensions.Logging.ILogger,QaaS.Framework.SDK.Session.DataFilter,System.String)">
+            <summary>
+            Creates either a chunkable reader or a singular reader instance based on the provided configuration type.
+            </summary>
+            <param name="type">The reader configuration that determines the type of reader to create</param>
+            <param name="logger">Logger instance for logging operations and errors</param>
+            <param name="dataFilter">Optional data filter to apply to the reader's data processing.
+            When omitted, readers keep the full body, timestamp, and metadata.</param>
+            <param name="timeZoneId">Optional time zone id used when protocols need daylight-saving rules.</param>
+            <returns>A tuple containing an IReader (nullable) and an IChunkReader (nullable) configured according to the provided configuration.
+            The first item will be non-null for singular readers, the second for chunkable readers.</returns>
+            <exception cref="T:System.InvalidOperationException">Thrown when the provided configuration type is not supported or recognized</exception>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Protocols.Factories.SenderFactory">
+            <summary>
+            Factory class responsible for creating sender instances based on configuration types.
+            Provides methods to create both chunkable senders and singular senders.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.Factories.SenderFactory.CreateSender(System.Boolean,QaaS.Framework.Protocols.ConfigurationObjects.ISenderConfig,Microsoft.Extensions.Logging.ILogger,QaaS.Framework.SDK.Session.DataFilter,System.String)">
+            <summary>
+            Creates either a chunkable sender or a singular sender instance based on the provided configuration type.
+            </summary>
+            <param name="isChunkable">Determines rather the sender should be singular or chunkable</param>
+            <param name="type">The sender configuration that determines the type of sender to create</param>
+            <param name="logger">Logger instance for logging operations and errors</param>
+            <param name="dataFilter">Optional data filter to apply to the sender's data processing.
+            When omitted, senders keep the full body, timestamp, and metadata.</param>
+            <param name="timeZoneId">Optional time zone id used when protocols need daylight-saving rules.</param>
+            <returns>A tuple containing an ISender (nullable) and an IChunkSender (nullable) configured according to the provided configuration.
+            The first item will be non-null for singular senders, the second for chunkable senders.</returns>
+            <exception cref="T:System.InvalidOperationException">Thrown when the provided configuration type is not supported or recognized</exception>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Protocols.Factories.TransactorFactory">
+            <summary>
+            Factory class responsible for creating transactor instances based on configuration types.
+            Provides methods to create transactor instances for different communication protocols.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.Factories.TransactorFactory.CreateTransactor(QaaS.Framework.Protocols.ConfigurationObjects.ITransactorConfig,Microsoft.Extensions.Logging.ILogger,System.TimeSpan)">
+            <summary>
+            Creates a transactor instance based on the provided configuration type.
+            </summary>
+            <param name="type">The transactor configuration that determines the type of transactor to create</param>
+            <param name="logger">Logger instance for logging operations and errors</param>
+            <param name="timeOut">Timeout duration for the transactor operations</param>
+            <returns>An instance of ITransactor configured according to the provided configuration</returns>
+            <exception cref="T:System.InvalidOperationException">Thrown when the provided configuration type is not supported or recognized</exception>
+            <qaas-docs group="Framework APIs" subgroup="Protocols" />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.GrpcProtocol.GetInputCommunicationSerializationType">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.GrpcProtocol.GetOutputCommunicationSerializationType">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.HttpProtocol.AddJwtAuthByConfig(QaaS.Framework.Protocols.ConfigurationObjects.Http.JwtAuthConfig)">
+            <summary>
+            Generating and adding a JWT as a Bearer authorization header
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.HttpProtocol.InvokeHttpRequest(QaaS.Framework.SDK.Session.DataObjects.Data{System.Byte[]},System.String)">
+            <summary>
+            Sends the request with retry semantics and captures a null response on final transport failure
+            so callers can handle "no response" as data instead of an unhandled null dereference.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.HttpProtocol.CreateRequest(QaaS.Framework.SDK.Session.DataObjects.Data{System.Byte[]},System.String)">
+            <summary>
+            Builds a fresh request from the current payload and metadata-derived headers for each attempt.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.HttpProtocol.AddHeadersToRequest(System.Net.Http.HttpRequestMessage,System.Collections.Generic.IDictionary{System.String,System.String},System.Collections.Generic.IDictionary{System.String,System.String})">
+            <summary>
+            Adds headers to the given content.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.HttpRequestUriResolver.Placeholder">
+            <remarks>
+            Pattern:<br/>
+            <code>\\{([^{}]+)\\}</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match '{'.<br/>
+            ○ 1st capture group.<br/>
+                ○ Match a character in the set [^{}] atomically at least once.<br/>
+            ○ Match '}'.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Protocols.IbmMqProtocol">
+            <summary>
+            Is a serialized reader that reads from ibm mq using the IBM.WMQ package.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.IbmMqProtocol.Read(System.TimeSpan)">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.IbmMqProtocol.GetMessage(System.TimeSpan)">
+            <summary>
+            Constructs and reads message from the queue within given timeout.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.IbmMqProtocol.Dispose">
+            <summary>
+            Closes all open ibmmq connections.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.MsSqlProtocol.GetTableQueryArrangedByInsertionTimeFieldAsc">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.MsSqlProtocol.GetTableQueryWithoutRegardToInsertionTimeField">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.MsSqlProtocol.GetLatestTableRowQuery">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.OracleSqlProtocol.GetTableQueryArrangedByInsertionTimeFieldAsc">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.OracleSqlProtocol.GetTableQueryWithoutRegardToInsertionTimeField">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.OracleSqlProtocol.GetLatestTableRowQuery">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.PostgreSqlProtocol.GetTableQueryArrangedByInsertionTimeFieldAsc">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.PostgreSqlProtocol.GetTableQueryWithoutRegardToInsertionTimeField">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.PostgreSqlProtocol.GetLatestTableRowQuery">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.PrometheusProtocol.HttpGetResultBodyAsString(System.String)">
+            <summary>
+            Performs an http get request on the given request URI and returns the result's body as a string
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.PrometheusProtocol.ParseResult(QaaS.Framework.Protocols.ConfigurationObjects.Prometheus.MatrixResult)">
+            <summary>
+            Parses the following result that is given as a matrix -
+            "result": [{"metric": {...}, "values": [ [unix_timestamp,"sample_value"], ...]}, ...]
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.S3Protocol.GetNumberOfMilliSecondsPassedSinceLastS3ObjectModification">
+            <summary>
+            Returns the number of milliseconds that have passed since the last s3 bucket object updated,
+            if no s3 bucket object update was ever made or the latest s3 bucket object update
+            time could not be found return null
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.S3Protocol.WaitUntilConsumptionTimeoutIsReached(System.TimeSpan)">
+            <summary>
+            Waits until a period of time the length of the configured timeout has passed since the last object written to
+            the bucket
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.SftpProtocol.GetCurrentFilePath(QaaS.Framework.SDK.Session.DataObjects.Data{System.Object})">
+            <summary>
+            Creates the full file path for the current file we want to send
+            </summary>
+            <param name="data"></param>
+            <returns> The file path for the current file </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.SocketProtocol.GetMessage">
+            <summary>
+            Method to receive message from Socket connection, overridable for
+            mocking and implementing other Socket connection data fetches.
+            </summary>
+            <returns>Buffer read from Socket connection, truncated to the number of bytes actually received.</returns>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Protocols.TemporalProtocol">
+            <summary>Starts a standalone Temporal activity with one argument and waits on its accepted execution.</summary>
+            <remarks>One Runner transaction action shares this client across its invocations. Each start receives a new
+            activity ID. A local wait expiry leaves accepted remote work under Temporal's schedule-to-close timeout.</remarks>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.#ctor(QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTransactorConfig,Microsoft.Extensions.Logging.ILogger,System.TimeSpan,System.Func{Temporalio.Client.TemporalClientConnectOptions,Temporalio.Client.ITemporalClient})">
+            <summary>Validates the action settings and creates its shared Temporal client and optional S3 client.</summary>
+            <param name="config">Service, activity, and external storage settings for this action.</param>
+            <param name="logger">Receives execution IDs and lifecycle events.</param>
+            <param name="timeout">Local budget applied separately to start acknowledgement and result polling.</param>
+            <param name="createClient">Optional internal factory for constructing a client from the configured options.
+            The default SDK factory defers connecting until the first activity call.</param>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.LoadTls(QaaS.Framework.Protocols.ConfigurationObjects.Temporal.TemporalTlsCertificatesConfig)">
+            <summary>Loads PEM material once and leaves hostname verification and chain validation to the SDK.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.ReadPem(System.String,System.String)">
+            <summary>Reads one PEM file without including its path or operating-system error in diagnostics.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.GetInputCommunicationSerializationType">
+            <summary>Uses typed JSON to preserve the original input when Runner persists session data.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.GetOutputCommunicationSerializationType">
+            <summary>Uses typed JSON to preserve the decoded result in reports and saved sessions.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.Transact(QaaS.Framework.SDK.Session.DataObjects.Data{System.Object})">
+            <summary>Passes the input body as one activity argument, including array or null bodies.</summary>
+            <param name="dataToSend">Original request body and metadata selected by Runner.</param>
+            <returns>The timestamped request and decoded response with their shared Temporal execution identity.</returns>
+            <exception cref="T:System.TimeoutException">The local acknowledgement or result wait expired or was interrupted.</exception>
+            <exception cref="T:System.InvalidOperationException">Temporal rejected the request, the activity failed, or its payload could not be read.</exception>
+            <exception cref="T:System.ObjectDisposedException">The action has disposed its transactor.</exception>
+            <qaas-docs group="Framework APIs" subgroup="Protocols" />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.TransactAsync(QaaS.Framework.SDK.Session.DataObjects.Data{System.Object})">
+            <summary>Starts one activity with a unique ID, waits on its accepted handle, and correlates the result to the input.</summary>
+            <remarks>A local timeout or shutdown interrupts the wait. An unacknowledged start is never replayed,
+            and an accepted execution continues under its remote timeout.</remarks>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.ReportFailure(Microsoft.Extensions.Logging.LogLevel,System.String,System.String,System.String,System.String)">
+            <summary>Logs the classified failure and returns its diagnostic without exposing the remote exception or payload.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.Decode(Temporalio.Converters.IRawValue)">
+            <summary>Converts a retrieved Temporal result into the body exposed to QaaS assertions.</summary>
+            <returns>A byte array for binary data, a string for JSON text, null for null or void results,
+            or a <see cref="T:System.Text.Json.JsonElement"/> for other JSON values.</returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.FailureCause(System.Exception)">
+            <summary>Classifies nested activity, timeout, S3 and RPC failures for diagnostics.</summary>
+            <remarks>Uses exception types, status codes and known SDK connection markers. Native messages may contain private details.</remarks>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.TlsConnectionFailure(System.String)">
+            <summary>Maps the native SDK's initial connection errors to safe categories. Other connection failures
+            can share the same transport status, including a refused socket and a peer rejecting client credentials.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.Release(System.Threading.CancellationTokenSource)">
+            <summary>Disposes one invocation's local cancellation source and releases its storage reference after SDK I/O finishes.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.ReleaseStorage">
+            <summary>Drops one ownership reference. The last action or SDK operation to release it disposes the shared S3 client.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TemporalProtocol.Dispose">
+            <summary>Interrupts local waits. Accepted remote activities continue under their Temporal timeouts.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TrinoSqlProtocol.GetTableQueryArrangedByInsertionTimeFieldAsc">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TrinoSqlProtocol.GetTableQueryWithoutRegardToInsertionTimeField">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Protocols.TrinoSqlProtocol.GetLatestTableRowQuery">
+            <inheritdoc />
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Utils.ObjectNameGenerator">
+            <summary>
+            this class responsible for generating names by given parameters
+            </summary>
+            <param name="namingType"> how to generate the name </param>
+            <param name="prefix"> prefix for the object name </param>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.ObjectNameGenerator.#ctor(QaaS.Framework.Protocols.ConfigurationObjects.ObjectNamingGeneratorType,System.String)">
+            <summary>
+            this class responsible for generating names by given parameters
+            </summary>
+            <param name="namingType"> how to generate the name </param>
+            <param name="prefix"> prefix for the object name </param>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.ObjectNameGenerator.GenerateObjectName">
+            <summary>
+            this function generates object's name
+            </summary>
+            <returns> The object name </returns>
+            <exception cref="T:System.ArgumentOutOfRangeException"></exception>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client">
+            <summary>
+            Interface for all s3 data manipulation with a single client related functionality
+            </summary>
+        </member>
+        <member name="P:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client.Client">
+            <summary>
+            The AmasonS3 object to wrap on the client-extended QaaS-based functionalities.
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client.EmptyS3Bucket(System.String,System.String,System.String)">
+            <summary>
+            Deletes all contents of a s3 bucket
+            </summary>
+            <param name="bucketName"> The name of the s3 bucket to empty </param>
+            <param name="prefix"> Prefix of all objects to delete </param>
+            <param name="delimiter">Optional S3 key delimiter. When set, only objects at the hierarchy
+            level selected by <paramref name="prefix"/> are returned for deletion; deeper keys are rolled
+            up by S3 into common prefixes and are not deleted by this operation.</param>
+            <returns> Delete responses of all the delete requests performed by the function (each delete request
+            can only delete up to 1000 objects so multiple responses will be returned if there are more than
+            1000 objects in the bucket) </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client.ListAllObjectsInS3Bucket(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Lists all the objects with the given prefix in the given bucket
+            </summary>
+            <param name="bucketName"> The name of the s3 bucket to list the objects in</param>
+            <param name="prefix"> prefix of all objects to list </param>
+            <param name="delimiter">Optional S3 key delimiter used with <paramref name="prefix"/> to
+            return objects at one hierarchy level. Deeper keys are represented by S3 as common prefixes
+            and are not returned as objects. Leave empty to return all objects matching the prefix.</param>
+            <param name="skipEmptyObjects"> Whether to skip found empty s3Objects or not, by default is true which
+            means it skips them, if false will simply save their stream as null </param>
+            <returns>an enumerable of all the objects with the given prefix in the given bucket</returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client.GetAllObjectsInS3BucketUnOrdered(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Retrieves an enumerable of all objects with a given prefix in the given bucket in no particular order that contains a
+            key value pair where the key is the S3Object (which contains all of its metadata) and the value is
+            the s3Object's data accessible through a stream (memory stream is used).
+            </summary>
+            <param name="bucketName"> The name of the bucket the objects are in </param>
+            <param name="prefix"> The prefix of all the desired objects </param>
+            <param name="delimiter">Optional S3 key delimiter used with <paramref name="prefix"/> to
+            load objects at one hierarchy level. Deeper keys are represented by S3 as common prefixes
+            and are not loaded. Leave empty to load all objects matching the prefix.</param>
+            <param name="skipEmptyObjects"> Whether to skip found empty s3Objects or not, by default is true which
+            means it skips them, if false will simply save their stream as null </param>
+            <returns> All objects metadata as key and their data in byte[] form as value in a key value pair enumerable
+            </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client.GetObjectFromObjectMetadata(Amazon.S3.Model.S3Object,System.String)">
+            <summary>
+            Retrieves an object in the given bucket
+            key value pair where the key is the S3Object (which contains all the object's metadata) and the value is
+            the s3Object's data
+            </summary>
+            <param name="s3ObjectMetadata">Metadata of each object to load</param>
+            <param name="bucketName"> The name of the bucket the objects are in </param>
+            <returns> All objects metadata as key and their data in byte[] form as value in a key value pair enumerable
+            </returns>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.IS3Client.PutObjectsInS3BucketSync(System.String,System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Byte[]}})">
+            <summary>
+            Puts the given items by their order from first to last synchronously and lazily in an s3 bucket where the key is the
+            key of the item and the value is the item's value serialized to byte[]
+            </summary>
+            <param name="bucketName"> The name of the s3 bucket to store the items in, if doesn't exist creates it. </param>
+            <param name="s3KeyValueItems"> The items to put in the s3 bucket, the key is the item's key and its value is its serialized value</param>
+            <returns> Returns an enumerable of the responses from putting every item in the s3 bucket </returns>
+            <exception cref="T:System.Net.Http.HttpRequestException"> Thrown when a response does not contain a valid http status code </exception>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Utils.S3Utils.S3Client">
+            <summary>
+            Contains functionality for manipulating s3 data for a single client
+            </summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.#ctor(Amazon.S3.IAmazonS3,Microsoft.Extensions.Logging.ILogger,System.Nullable{System.Int32})">
+            <summary>
+            Constructor of S3SingleClientDataManipulator
+            </summary>
+            <param name="client"> S3 client to connect to for all functionality related to a single s3 client </param>
+            <param name="logger"> Logger to use in functions, by default null and won't log </param>
+            <param name="maxRetryCount"> Maximum retry count for all operations against s3 if an known
+            exception is encountered </param>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.EmptyS3Bucket(System.String,System.String,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.ListAllObjectsInS3Bucket(System.String,System.String,System.String,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.GetObjectFromObjectMetadata(Amazon.S3.Model.S3Object,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.GetAllObjectsInS3BucketUnOrdered(System.String,System.String,System.String,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.PutObjectsInS3BucketSync(System.String,System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Byte[]}})">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.Dispose">
+            <inheritdoc />
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3Client.ReadObjectStreamToByteArray(System.IO.Stream,System.String)">
+            <summary>
+            Copies the raw response stream into memory without decoding it first so binary payloads remain
+            safe for downstream deserializers.
+            </summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Utils.S3Utils.S3ClientFactory">
+            <summary>Builds the AWS SDK client used by QaaS S3 actions and Temporal external storage.</summary>
+        </member>
+        <member name="M:QaaS.Framework.Protocols.Utils.S3Utils.S3ClientFactory.Create(QaaS.Framework.Configurations.CommonConfigurationObjects.S3BucketConfig,System.String)">
+            <summary>Creates an action-owned AWS client with the configured QaaS endpoint and credentials.</summary>
+        </member>
+        <member name="T:QaaS.Framework.Protocols.Utils.TrinoTimeoutCommand">
+            <summary>
+            Exposes timeout values in seconds and encodes deadlines in Stopwatch ticks for
+            NH.Trino.Client 2025.11.15.6, whose IsTimeout compares Stopwatch.ElapsedTicks
+            against the configured TimeSpan.Ticks threshold.
+            </summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Placeholder_0">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the Placeholder method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Placeholder_0.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Placeholder_0.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Placeholder_0.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Placeholder_0.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Placeholder_0.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Placeholder_0.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Placeholder_0.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Placeholder_0.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Utilities">
+            <summary>Helper methods used by generated <see cref="T:System.Text.RegularExpressions.Regex"/>-derived implementations.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout">
+            <summary>Default timeout value set in <see cref="T:System.AppContext"/>, or <see cref="F:System.Text.RegularExpressions.Regex.InfiniteMatchTimeout"/> if none was set.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_hasTimeout">
+            <summary>Whether <see cref="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout"/> is non-infinite.</summary>
+        </member>
+    </members>
+</doc>

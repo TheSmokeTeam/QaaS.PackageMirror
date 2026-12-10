@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Temporalio.Extensions.Aws.S3Driver</name>
+    </assembly>
+    <members>
+        <member name="T:Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient">
+            <summary>
+            S3 object operations used by <see cref="T:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver" />. Implement this to use an S3
+            library other than the AWS SDK.
+            </summary>
+            <remarks>
+            Implementations are called concurrently, so they must be thread-safe.
+            </remarks>
+            <remarks>
+            WARNING: This API is experimental and may change in the future.
+            </remarks>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient.PutObjectAsync(System.String,System.String,System.Byte[],System.Threading.CancellationToken)">
+            <summary>
+            Upload data to the given bucket and key.
+            </summary>
+            <param name="bucket">Bucket name.</param>
+            <param name="key">Object key.</param>
+            <param name="data">Data to upload.</param>
+            <param name="cancellationToken">Cancellation token for the request.</param>
+            <returns>Task for completion.</returns>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient.ObjectExistsAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Check whether an object exists at the given bucket and key.
+            </summary>
+            <param name="bucket">Bucket name.</param>
+            <param name="key">Object key.</param>
+            <param name="cancellationToken">Cancellation token for the request.</param>
+            <returns>Whether the object exists.</returns>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient.GetObjectAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Download the object at the given bucket and key.
+            </summary>
+            <param name="bucket">Bucket name.</param>
+            <param name="key">Object key.</param>
+            <param name="cancellationToken">Cancellation token for the request.</param>
+            <returns>Object data.</returns>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient.Describe">
+            <summary>
+            Gets client diagnostic information, such as the region, that the driver adds to error
+            messages.
+            </summary>
+            <returns>Diagnostic information, or an empty dictionary.</returns>
+        </member>
+        <member name="T:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver">
+            <summary>
+            Storage driver that stores and retrieves payloads in Amazon S3.
+            </summary>
+            <remarks>
+            Payloads are content addressed by a SHA-256 hash of their serialized bytes, so storing the
+            same payload twice for the same execution uploads it once. Object keys are built from the
+            namespace and the workflow or activity the payload is stored for, percent-encoded to S3's
+            safe character set.
+            </remarks>
+            <remarks>
+            WARNING: This API is experimental and may change in the future.
+            </remarks>
+        </member>
+        <member name="F:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.DriverType">
+            <summary>
+            Driver type shared by every S3 driver instance across SDK languages.
+            </summary>
+        </member>
+        <member name="F:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.DefaultMaxPayloadSize">
+            <summary>
+            Default maximum serialized payload size, in bytes.
+            </summary>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.#ctor(Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver" /> class that stores every
+            payload in one bucket.
+            </summary>
+            <param name="client">Client that performs the S3 requests.</param>
+            <param name="bucket">Bucket name.</param>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.#ctor(Temporalio.Extensions.Aws.S3Driver.IS3StorageDriverClient,Temporalio.Extensions.Aws.S3Driver.S3StorageDriverBucketSelector)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver" /> class that chooses the
+            bucket for each payload.
+            </summary>
+            <param name="client">Client that performs the S3 requests.</param>
+            <param name="bucketSelector">Returns the bucket name for a payload.</param>
+        </member>
+        <member name="P:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.Name">
+            <summary>
+            Gets the driver instance name written into history. Defaults to
+            <see cref="F:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.DriverType" />. Only change this when registering multiple S3 drivers with
+            different configurations on the same external storage.
+            </summary>
+        </member>
+        <member name="P:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.Type">
+            <summary>
+            Gets the driver type. Always <see cref="F:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.DriverType" />.
+            </summary>
+        </member>
+        <member name="P:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.MaxPayloadSize">
+            <summary>
+            Gets the maximum serialized payload size, in bytes. Storing a larger payload throws.
+            Defaults to <see cref="F:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.DefaultMaxPayloadSize" />.
+            </summary>
+            <exception cref="T:System.ArgumentOutOfRangeException">If set to zero or less.</exception>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.StoreAsync(Temporalio.Converters.StorageDriverStoreContext,System.Collections.Generic.IReadOnlyCollection{Temporalio.Api.Common.V1.Payload},System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.RetrieveAsync(Temporalio.Converters.StorageDriverRetrieveContext,System.Collections.Generic.IReadOnlyCollection{Temporalio.Converters.StorageDriverClaim},System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.RunAllAsync``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},System.Threading.CancellationToken)">
+            <summary>
+            Runs the operation for every item concurrently. The first failure cancels the rest, and
+            that failure is thrown once they have all finished.
+            </summary>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.EncodeKeySegment(System.String)">
+            <summary>
+            Escapes every UTF-8 byte outside S3's safe character set, so keys are portable across S3
+            implementations and identical to the keys other SDK languages build.
+            </summary>
+        </member>
+        <member name="M:Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.UploadIfAbsentAsync(Temporalio.Extensions.Aws.S3Driver.S3StorageDriver.StoredObject,System.Threading.CancellationToken)">
+            <summary>
+            Upload the object unless it already exists.
+            </summary>
+            <returns>Whether the object was uploaded.</returns>
+        </member>
+        <member name="T:Temporalio.Extensions.Aws.S3Driver.S3StorageDriverBucketSelector">
+            <summary>
+            Chooses the S3 bucket a payload is stored in.
+            </summary>
+            <param name="context">Context the payload is being stored under.</param>
+            <param name="payload">The payload being stored. Do not mutate this.</param>
+            <returns>The bucket name.</returns>
+            <remarks>
+            WARNING: This API is experimental and may change in the future.
+            </remarks>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.IsExternalInit">
+            <summary>
+            Required for record support on the package's target framework.
+            </summary>
+        </member>
+    </members>
+</doc>

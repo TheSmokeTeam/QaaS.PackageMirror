@@ -93,7 +93,7 @@ The manual full sync is network-bound: it queries source repository workflow art
 
 A manual beta sync requires `framework_beta_tag`, `framework_run_id`, `runner_beta_tag` and `runner_run_id`. Supply exact `x.y.z-beta.N` tags and the successful **tag-push** CI run IDs. For the first sync, leave the docs pins empty and enable `create_docs_pr` to generate the docs handoff. Its prerelease contains packages, schemas, sources and `mirror-beta-provenance.json`.
 
-After the docs update ships, repeat those four package pins and supply `docs_beta_tag` and `docs_run_id` for the successful tagged `ci.yml` run. The final prerelease also includes `qaas-docs.zim` and `qaas-docs-image.tgz`, checked against the tagged docs release. This second stage skips docs PR creation.
+After the docs update ships, repeat those four package pins and supply `docs_beta_tag` and `docs_run_id` for the successful tagged `docs.yml` run. The final prerelease also includes `qaas-docs.zim` and `qaas-docs-image.tgz`, checked against the tagged docs release. This second stage skips docs PR creation.
 
 Each published beta has its own `mirror-beta-<workflow-run-id>-<attempt>` tag containing the package and schema snapshot. Stable packages on `master` and the default latest release continue to serve stable consumers. Leave all six beta fields empty for the usual stable sync.
 

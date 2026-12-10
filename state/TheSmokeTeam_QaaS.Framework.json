@@ -1,8 +1,9 @@
 {
+  "commit": "68eed7f478dd60938754fa7199a643decd1dd199",
   "repository": "TheSmokeTeam/QaaS.Framework",
-  "tag": "1.8.1",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Framework/actions/runs/41814500330",
-  "runId": "41814500330",
+  "tag": "1.9.0-beta.1",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Framework/actions/runs/48499294922",
+  "runId": "48499294922",
   "packages": [
     {
       "name": "autofac",
@@ -11,6 +12,10 @@
     {
       "name": "awssdk.core",
       "version": "4.0.3.17"
+    },
+    {
+      "name": "awssdk.s3",
+      "version": "4.0.13.1"
     },
     {
       "name": "awssdk.s3",
@@ -55,6 +60,10 @@
     {
       "name": "elasticsearch.net",
       "version": "7.17.5"
+    },
+    {
+      "name": "google.protobuf",
+      "version": "3.26.1"
     },
     {
       "name": "google.protobuf",
@@ -242,6 +251,10 @@
     },
     {
       "name": "microsoft.extensions.logging.abstractions",
+      "version": "2.2.0"
+    },
+    {
+      "name": "microsoft.extensions.logging.abstractions",
       "version": "8.0.0"
     },
     {
@@ -409,6 +422,10 @@
       "version": "13.0.4"
     },
     {
+      "name": "nexusrpc",
+      "version": "0.5.0"
+    },
+    {
       "name": "nh.trino.client",
       "version": "2025.11.15.6"
     },
@@ -442,35 +459,35 @@
     },
     {
       "name": "qaas.framework.configurations",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.executions",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.infrastructure",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.policies",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.protocols",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.providers",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.sdk",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "qaas.framework.serialization",
-      "version": "1.8.1"
+      "version": "1.9.0-beta.1"
     },
     {
       "name": "rabbitmq.client",
@@ -627,6 +644,18 @@
     {
       "name": "system.threading.ratelimiting",
       "version": "8.0.0"
+    },
+    {
+      "name": "temporalio",
+      "version": "1.22.0"
+    },
+    {
+      "name": "temporalio.extensions.aws.s3driver",
+      "version": "1.22.0"
+    },
+    {
+      "name": "temporalio.extensions.aws.s3driver.awssdk",
+      "version": "1.22.0"
     },
     {
       "name": "yamldotnet",

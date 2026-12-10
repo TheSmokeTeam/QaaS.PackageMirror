@@ -167,11 +167,14 @@ jobs:
       - name: Tag beta snapshot without changing stable mirror contents
         if: inputs.framework_beta_tag && inputs.publish_release && !inputs.docs_drift_check_only
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.PACKAGE_MIRROR_TOKEN }}
         run: |
           $tag = "mirror-beta-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           git tag $tag HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git push origin "refs/tags/$tag"
+          # The checkout credential can update branches. Protected release tags use the mirror publisher.
+          git -c 'http.https://github.com/.extraheader=' -c 'credential.helper=' -c 'credential.helper=!gh auth git-credential' push origin "refs/tags/$tag"
 
       - name: Prepare sanitized source archives
         if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.docs_drift_check_only

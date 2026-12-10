@@ -46,7 +46,7 @@ on:
         description: Final beta sync only — exact qaas-docs x.y.z-beta.N tag
         type: string
       docs_run_id:
-        description: Final beta sync only — successful tagged docs.yml run ID
+        description: Final beta sync only — successful tagged ci.yml run ID
         type: string
 
 permissions:

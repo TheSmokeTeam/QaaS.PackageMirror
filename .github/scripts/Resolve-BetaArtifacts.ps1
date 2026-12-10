@@ -6,7 +6,7 @@ function Get-Api($Path) {
     gh api $Path | ConvertFrom-Json
 }
 
-function Get-TagBuild($Repository, $Tag, $RunId, $Workflow) {
+function Get-TagBuild($Repository, $Tag, $RunId) {
     if ($Tag -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+-beta\.[1-9][0-9]*$' -or $RunId -cnotmatch '^[1-9][0-9]*$') {
         throw "Expected an exact beta tag and numeric workflow run ID for $Repository."
     }
@@ -20,9 +20,9 @@ function Get-TagBuild($Repository, $Tag, $RunId, $Workflow) {
     if ($object.type -cne 'commit' -or $run.head_sha -cne $object.sha -or
         $run.head_branch -cne $Tag -or "$($run.id)" -cne $RunId -or
         $run.repository.full_name -ine $Repository -or $run.head_repository.full_name -ine $Repository -or
-        $run.path -cne ".github/workflows/$Workflow.yml" -or $run.event -cne 'push' -or
+        $run.path -cne ".github/workflows/ci.yml" -or $run.event -cne 'push' -or
         $run.status -cne 'completed' -or $run.conclusion -cne 'success') {
-        throw "Run $RunId must be the successful $Workflow tag-push build for $Repository@$Tag ($($object.sha))."
+        throw "Run $RunId must be the successful ci.yml tag-push build for $Repository@$Tag ($($object.sha))."
     }
     [ordered]@{ repository=$Repository; tag=$Tag; commit=$object.sha; runId=$RunId }
 }
@@ -54,7 +54,7 @@ foreach ($item in @(
     @{ repo='QaaS.Framework'; tag=$env:FRAMEWORK_BETA_TAG; run=$env:FRAMEWORK_RUN_ID },
     @{ repo='QaaS.Runner'; tag=$env:RUNNER_BETA_TAG; run=$env:RUNNER_RUN_ID }
 )) {
-    $pin = Get-TagBuild "TheSmokeTeam/$($item.repo)" $item.tag $item.run 'ci'
+    $pin = Get-TagBuild "TheSmokeTeam/$($item.repo)" $item.tag $item.run
     $dir = Join-Path $OutputRoot $item.repo
     $packed = Join-Path $OutputRoot "$($item.repo)-published"
     $pin.artifacts = @((Get-Artifact $pin 'restored-packages' $dir), (Get-Artifact $pin 'nuget-packages' $packed))
@@ -85,7 +85,7 @@ if ($runnerFramework.version -cne $sources[0].tag -or $runnerFramework.repositor
 
 $docs = $null
 if ($env:DOCS_BETA_TAG -or $env:DOCS_RUN_ID) {
-    $docs = Get-TagBuild 'TheSmokeTeam/qaas-docs' $env:DOCS_BETA_TAG $env:DOCS_RUN_ID 'docs'
+    $docs = Get-TagBuild 'TheSmokeTeam/qaas-docs' $env:DOCS_BETA_TAG $env:DOCS_RUN_ID
     $dir = Join-Path $OutputRoot 'docs'
     $docs.artifact = Get-Artifact $docs 'qaas-docs-zim' $dir
     $release = Get-Api "repos/$($docs.repository)/releases/tags/$($docs.tag)"

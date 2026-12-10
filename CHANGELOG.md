@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-10 10:02:30 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261210-100224
+
+Package Name: qaas.common.probes
+Version: 1.6.0 -> 1.6.1
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/48519886837
+
 ## 2026-12-10 09:28:30 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261210-092823
 
 Package Name: nexusrpc

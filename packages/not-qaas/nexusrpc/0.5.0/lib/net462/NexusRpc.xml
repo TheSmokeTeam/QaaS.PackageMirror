@@ -1,0 +1,1025 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>NexusRpc</name>
+    </assembly>
+    <members>
+        <member name="T:NexusRpc.FailureInfo">
+            <summary>
+            Represents a protocol-level failure with metadata and details.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.FailureInfo.#ctor(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.String,System.String,NexusRpc.FailureInfo)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.FailureInfo"/> class.
+            </summary>
+            <param name="message">Failure message.</param>
+            <param name="metadata">Optional key-value metadata.</param>
+            <param name="details">Optional arbitrary details.</param>
+            <param name="stackTrace">Optional stack trace string.</param>
+            <param name="cause">Optional cause of this failure.</param>
+        </member>
+        <member name="P:NexusRpc.FailureInfo.Message">
+            <summary>
+            Gets the failure message.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.FailureInfo.Metadata">
+            <summary>
+            Gets the optional key-value metadata.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.FailureInfo.Details">
+            <summary>
+            Gets the optional arbitrary details.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.FailureInfo.StackTrace">
+            <summary>
+            Gets the optional stack trace string.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.FailureInfo.Cause">
+            <summary>
+            Gets the optional cause of this failure.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.Handler">
+            <summary>
+            Primary <see cref="T:NexusRpc.Handlers.Handler"/> implementation that works with a collection of
+            <see cref="T:NexusRpc.Handlers.ServiceHandlerInstance"/>s, a serializer, and middleware.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.Handler.#ctor(System.Collections.Generic.ICollection{NexusRpc.Handlers.ServiceHandlerInstance},NexusRpc.ISerializer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.Handler"/> class.
+            </summary>
+            <param name="instances">Service instances. Cannot have duplicates for the same service
+            name.</param>
+            <param name="serializer">Serializer to use.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.Handler.#ctor(System.Collections.Generic.ICollection{NexusRpc.Handlers.ServiceHandlerInstance},NexusRpc.ISerializer,System.Collections.Generic.IReadOnlyCollection{NexusRpc.Handlers.IOperationMiddleware})">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.Handler"/> class.
+            </summary>
+            <param name="instances">Service instances. Cannot have duplicates for the same service
+            name.</param>
+            <param name="serializer">Serializer to use.</param>
+            <param name="middlewares">Middleware to apply.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.Handler.StartOperationAsync(NexusRpc.Handlers.OperationStartContext,NexusRpc.Handlers.HandlerContent)">
+            <inheritdoc/>
+        </member>
+        <member name="M:NexusRpc.Handlers.Handler.CancelOperationAsync(NexusRpc.Handlers.OperationCancelContext)">
+            <inheritdoc/>
+        </member>
+        <member name="T:NexusRpc.Handlers.HandlerContent">
+            <summary>
+            Content that can be used in a handler. Can be streaming or fixed set of bytes.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerContent.#ctor(System.Byte[],System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.HandlerContent"/> class from a fixed set of
+            bytes.
+            </summary>
+            <param name="bytes">Byte array.</param>
+            <param name="headers">Headers if any.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerContent.#ctor(System.IO.Stream,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.HandlerContent"/> class from a stream.
+            </summary>
+            <param name="stream">Byte stream.</param>
+            <param name="headers">Headers if any.</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerContent.Headers">
+            <summary>
+            Gets the headers on this content if any.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerContent.ConsumeAllBytes">
+            <summary>
+            Consume all bytes as a byte array. Once this has been called, it cannot be called again.
+            </summary>
+            <returns>All bytes.</returns>
+            <exception cref="T:System.InvalidOperationException">Already consumed.</exception>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerContent.ConsumeStream">
+            <summary>
+            Take the stream off this content for consumption. Once this has been called, it cannot
+            be called again.
+            </summary>
+            <returns>Stream.</returns>
+            <exception cref="T:System.InvalidOperationException">Already consumed.</exception>
+        </member>
+        <member name="T:NexusRpc.Handlers.HandlerErrorRetryBehavior">
+            <summary>
+            Retry behavior of a <see cref="T:NexusRpc.Handlers.HandlerException"/>.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorRetryBehavior.Unspecified">
+            <summary>
+            Retry behavior determined by the <see cref="P:NexusRpc.Handlers.HandlerException.ErrorType"/>.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorRetryBehavior.Retryable">
+            <summary>
+            Handler call should be retried, overriding <see cref="P:NexusRpc.Handlers.HandlerException.ErrorType"/>
+            default behavior.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorRetryBehavior.NonRetryable">
+            <summary>
+            Handler call should not be retried, overriding <see cref="P:NexusRpc.Handlers.HandlerException.ErrorType"/>
+            default behavior.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.HandlerErrorType">
+            <summary>
+            Error type of a <see cref="T:NexusRpc.Handlers.HandlerException"/>.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.Unknown">
+            <summary>
+            The error type is unknown. Subsequent requests by the client are permissible.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.BadRequest">
+            <summary>
+            The server cannot or will not process the request due to an apparent client error.
+            Clients should not retry this request unless advised otherwise.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.Unauthenticated">
+            <summary>
+            The client did not supply valid authentication credentials for this request. Clients
+            should not retry this request unless advised otherwise.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.Unauthorized">
+            <summary>
+            The caller does not have permission to execute the specified operation. Clients should
+            not retry this request unless advised otherwise.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.NotFound">
+            <summary>
+            The requested resource could not be found but may be available in the future. Clients
+            should not retry this request unless advised otherwise.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.RequestTimeout">
+            <summary>
+            Returned by the server to when it has given up handling a request. The may occur by enforcing a client
+            provided `Request-Timeout` or for any arbitrary reason such as enforcing some configurable limit. Subsequent
+            requests by the client are permissible.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.Conflict">
+            <summary>
+            The request could not be made due to a conflict. The may happen when trying to create an operation that
+            has already been started. Clients should not retry this request unless advised otherwise.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.ResourceExhausted">
+            <summary>
+            Some resource has been exhausted, perhaps a per-user quota, or perhaps the entire file
+            system is out of space. Subsequent requests by the client are permissible.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.Internal">
+            <summary>
+            An internal error occurred. Subsequent requests by the client are permissible.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.NotImplemented">
+            <summary>
+            The server either does not recognize the request method, or it lacks the ability to
+            fulfill the request. Clients should not retry this request unless advised otherwise.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.Unavailable">
+            <summary>
+            The service is currently unavailable. Subsequent requests by the client are permissible.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.Handlers.HandlerErrorType.UpstreamTimeout">
+            <summary>
+            Used by gateways to report that a request to an upstream server has timed out.
+            Subsequent requests by the client are permissible.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.HandlerException">
+            <summary>
+            Thrown from a handler for any unexpected error.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerException.#ctor(NexusRpc.Handlers.HandlerErrorType,System.String,NexusRpc.Handlers.HandlerErrorRetryBehavior)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.HandlerException"/> class.
+            </summary>
+            <param name="errorType">Error type.</param>
+            <param name="message">Message.</param>
+            <param name="errorRetryBehavior">Error retry behavior.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerException.#ctor(NexusRpc.Handlers.HandlerErrorType,System.String,System.Exception,NexusRpc.Handlers.HandlerErrorRetryBehavior,System.String,NexusRpc.FailureInfo)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.HandlerException"/> class.
+            </summary>
+            <param name="errorType">Error type.</param>
+            <param name="message">Message.</param>
+            <param name="innerException">Inner exception.</param>
+            <param name="errorRetryBehavior">Error retry behavior.</param>
+            <param name="stackTrace">Optional stack trace string.</param>
+            <param name="originalFailure">Optional original failure information.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerException.#ctor(System.String,System.String,System.Exception,NexusRpc.Handlers.HandlerErrorRetryBehavior,System.String,NexusRpc.FailureInfo)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.HandlerException"/> class.
+            </summary>
+            <remarks>
+            This only exists for deserialization in case error types changes. Users should not use
+            this constructor directly.
+            </remarks>
+            <param name="rawErrorType">Error type string.</param>
+            <param name="message">Message.</param>
+            <param name="innerException">Inner exception.</param>
+            <param name="errorRetryBehavior">Error retry behavior.</param>
+            <param name="stackTrace">Optional stack trace string.</param>
+            <param name="originalFailure">Optional original failure information.</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerException.RawErrorType">
+            <summary>
+            Gets the raw error type as a string. Most users should use <see cref="P:NexusRpc.Handlers.HandlerException.ErrorType"/>.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerException.ErrorType">
+            <summary>
+            Gets the error type.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerException.ErrorRetryBehavior">
+            <summary>
+            Gets the error retry behavior.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerException.StackTrace">
+            <summary>
+            Gets the stack trace. If an explicit stack trace was provided, returns that;
+            otherwise returns the runtime stack trace.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerException.OriginalFailure">
+            <summary>
+            Gets the optional original failure information.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.HandlerException.IsRetryable">
+            <summary>
+            Gets a value indicating whether the error should be retried.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.HandlerException.TryParseErrorType(System.String,NexusRpc.Handlers.HandlerErrorType@)">
+            <summary>
+            Advanced helper to parse error type string into an error type.
+            </summary>
+            <param name="errorTypeStr">Raw error type string.</param>
+            <param name="errorType">Error type to set.</param>
+            <returns>Whether it could be parsed.</returns>
+        </member>
+        <member name="T:NexusRpc.Handlers.IHandler">
+            <summary>
+            Interface for handling all inbound operations regardless of service. The primary
+            implementation is at <see cref="T:NexusRpc.Handlers.Handler"/>.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.IHandler.StartOperationAsync(NexusRpc.Handlers.OperationStartContext,NexusRpc.Handlers.HandlerContent)">
+            <summary>
+            Start operation.
+            </summary>
+            <param name="context">Context.</param>
+            <param name="input">Operation input.</param>
+            <returns>Task with sync or async result.</returns>
+            <exception cref="T:NexusRpc.OperationException">Operation failed.</exception>
+            <exception cref="T:NexusRpc.Handlers.HandlerException">Unexpected handler failure.</exception>
+        </member>
+        <member name="M:NexusRpc.Handlers.IHandler.CancelOperationAsync(NexusRpc.Handlers.OperationCancelContext)">
+            <summary>
+            Request operation cancel.
+            </summary>
+            <param name="context">Context.</param>
+            <returns>Task when cancel has been sent.</returns>
+            <exception cref="T:NexusRpc.Handlers.HandlerException">Unexpected handler failure.</exception>
+        </member>
+        <member name="T:NexusRpc.Handlers.IMethodExtension">
+            <summary>
+            Extension point used by <c>ServiceHandlerInstance.FromInstance</c> to allow additional
+            attributes on service-handler methods to produce operation handlers.
+            </summary>
+            <remarks>
+            <para>Extensions are invoked for every method on the service handler class that does not
+            have a <see cref="T:NexusRpc.Handlers.NexusOperationHandlerAttribute"/> and that maps by method name to an
+            operation on the service. Methods that end in 'Async' are considered to match operations
+            without that suffix. Extensions are given the raw <see cref="T:System.Reflection.MethodInfo"/> plus the
+            matched <see cref="T:NexusRpc.OperationDefinition"/> and return the operation handler when they
+            recognize the method, or <c>null</c> otherwise.</para>
+            <para>If two extensions (or an extension and <see cref="T:NexusRpc.Handlers.NexusOperationHandlerAttribute"/>)
+            register a handler for the same operation, <c>ServiceHandlerInstance.FromInstance</c>
+            throws.</para>
+            </remarks>
+        </member>
+        <member name="M:NexusRpc.Handlers.IMethodExtension.Extract(System.Object,System.Reflection.MethodInfo,NexusRpc.OperationDefinition)">
+            <summary>
+            Inspect the given method and, if it is recognized, produce an operation handler for it.
+            </summary>
+            <param name="instance">Service handler instance.</param>
+            <param name="method">Method being inspected.</param>
+            <param name="operationDefinition">Operation the method maps to, matched by method name.
+            </param>
+            <returns>The operation handler in generic form if the method is recognized, or
+            <c>null</c> to defer to the next extension. Extensions that start from a strongly-typed
+            <see cref="T:NexusRpc.Handlers.IOperationHandler`2"/> should call
+            <see cref="M:NexusRpc.Handlers.OperationHandler.WrapAsGenericHandler``2(NexusRpc.Handlers.IOperationHandler{``0,``1})"/>
+            to obtain this.</returns>
+        </member>
+        <member name="T:NexusRpc.Handlers.IOperationHandler`2">
+            <summary>
+            Handler for an operation.
+            </summary>
+            <typeparam name="TInput">Operation input type. This should be <see cref="T:NexusRpc.Handlers.NoValue"/> to
+            represent no parameter.</typeparam>
+            <typeparam name="TResult">Operation result type. This should be <see cref="T:NexusRpc.Handlers.NoValue"/> to
+            represent void return type.</typeparam>
+        </member>
+        <member name="T:NexusRpc.Handlers.IOperationHandler`2.IWrapper">
+            <summary>
+            Support for accessing the underlying handler for when handlers are wrapped.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.IOperationHandler`2.IWrapper.Underlying">
+            <summary>
+            Gets the immediate underlying handler.
+            </summary>
+            <remarks>
+            This is often only useful in middleware that needs to access a handler instance.
+            Users may need to continually invoke this if they need further wrapped handlers.
+            </remarks>
+        </member>
+        <member name="M:NexusRpc.Handlers.IOperationHandler`2.StartAsync(NexusRpc.Handlers.OperationStartContext,`0)">
+            <summary>
+            Start operation.
+            </summary>
+            <param name="context">Context.</param>
+            <param name="input">Input.</param>
+            <returns>Task with sync or async result.</returns>
+            <exception cref="T:NexusRpc.OperationException">Operation failed.</exception>
+            <exception cref="T:NexusRpc.Handlers.HandlerException">Unexpected handler failure.</exception>
+        </member>
+        <member name="M:NexusRpc.Handlers.IOperationHandler`2.CancelAsync(NexusRpc.Handlers.OperationCancelContext)">
+            <summary>
+            Request operation cancel.
+            </summary>
+            <param name="context">Context.</param>
+            <returns>Task when cancel has been sent.</returns>
+            <exception cref="T:NexusRpc.Handlers.HandlerException">Unexpected handler failure.</exception>
+        </member>
+        <member name="T:NexusRpc.Handlers.IOperationMiddleware">
+            <summary>
+            Middleware for intercepting operations.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.IOperationMiddleware.Intercept(NexusRpc.Handlers.OperationContext,NexusRpc.Handlers.IOperationHandler{System.Object,System.Object})">
+            <summary>
+            Intercepts an operation. Called for each call on an operation.
+            </summary>
+            <param name="context">Context.</param>
+            <param name="nextHandler">Next handler most middleware should delegate to.</param>
+            <returns>An operation handler that will be used to make the call.</returns>
+        </member>
+        <member name="T:NexusRpc.Handlers.NexusOperationHandlerAttribute">
+            <summary>
+            Mark a method as an "operation handler factory" for an operation on a class with a
+            <see cref="T:NexusRpc.Handlers.NexusServiceHandlerAttribute"/> attribute. A method with this attribute must
+            exist for every operation defined on a <see cref="T:NexusRpc.NexusServiceAttribute"/> interface.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.NexusServiceHandlerAttribute">
+            <summary>
+            Mark a class as a service handler. This requires a service type be provided that is an
+            interface with a <see cref="T:NexusRpc.NexusServiceAttribute"/> attribute. For each
+            <see cref="T:NexusRpc.NexusOperationAttribute"/> method defined in the given service type, this class
+            must contain the same-named method with a <see cref="T:NexusRpc.Handlers.NexusOperationHandlerAttribute"/>
+            attribute and that returns an operation handler to handle that operation.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.NexusServiceHandlerAttribute.#ctor(System.Type)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.NexusServiceHandlerAttribute"/> class with
+            the given service type.
+            </summary>
+            <param name="serviceType">Nexus service interface type this implements. Must be an
+            interface with the <see cref="T:NexusRpc.NexusServiceAttribute"/> attribute.</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.NexusServiceHandlerAttribute.ServiceType">
+            <summary>
+            Gets the Nexus service interface type.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.NoValue">
+            <summary>
+            Representation of no input/return type for an operation handler. This is the same as
+            <c>typeof(void)</c> (if not using generics).
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.NoValue.NormalizeVoidType(System.Type)">
+            <summary>
+            Normalize the given type if "void"-like (<see cref="T:NexusRpc.Handlers.NoValue"/>,
+            <see cref="T:System.ValueTuple"/>, or <c>typeof(void)</c>) to <c>typeof(void)</c>.
+            </summary>
+            <param name="type">Type to normalize.</param>
+            <returns><c>typeof(void)</c> if void-like type given, otherwise just the type given.
+            </returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.NoValue.IsVoidType(System.Type)">
+            <summary>
+            Whether the given type is "void"-like (<see cref="T:NexusRpc.Handlers.NoValue"/>,
+            <see cref="T:System.ValueTuple"/>, or <c>typeof(void)</c>).
+            </summary>
+            <param name="type">Type to check.</param>
+            <returns>True if void-like type given, false otherwise.</returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.NoValue.Equals(NexusRpc.Handlers.NoValue)">
+            <inheritdoc/>
+        </member>
+        <member name="M:NexusRpc.Handlers.NoValue.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:NexusRpc.Handlers.NoValue.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="T:NexusRpc.Handlers.OperationCancelContext">
+            <summary>
+            Context provided when cancel is called.
+            </summary>
+            <param name="Service">Service name.</param>
+            <param name="Operation">Operation name.</param>
+            <param name="CancellationToken">Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</param>
+            <param name="OperationToken">Token referencing the operation.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationCancelContext.#ctor(System.String,System.String,System.Threading.CancellationToken,System.String)">
+            <summary>
+            Context provided when cancel is called.
+            </summary>
+            <param name="Service">Service name.</param>
+            <param name="Operation">Operation name.</param>
+            <param name="CancellationToken">Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</param>
+            <param name="OperationToken">Token referencing the operation.</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationCancelContext.OperationToken">
+            <summary>Token referencing the operation.</summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.OperationContext">
+            <summary>
+            Base class for contexts provided on different operation calls.
+            </summary>
+            <param name="Service">Service name.</param>
+            <param name="Operation">Operation name.</param>
+            <param name="CancellationToken">Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationContext.#ctor(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Base class for contexts provided on different operation calls.
+            </summary>
+            <param name="Service">Service name.</param>
+            <param name="Operation">Operation name.</param>
+            <param name="CancellationToken">Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.Service">
+            <summary>Service name.</summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.Operation">
+            <summary>Operation name.</summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.CancellationToken">
+            <summary>Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.OutboundLinks">
+            <summary>
+            Gets outbound links to set on response. This is intentionally mutable as handlers and
+            middleware are welcome to add links.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.CancellationReason">
+            <summary>
+            Gets or sets the cancellation reason if cancellation token is canceled.
+            </summary>
+            <remarks>
+            This is the reason the specific operation call and cancellation token are canceled and
+            is not related to actual operation cancellation.
+            </remarks>
+            <remarks>
+            There is no lock making sure this is atomically set at the same time cancellation token
+            is canceled since that can perform arbitrary blocking. The creator of the context is
+            expected to set this to a non-null value just before the token is canceled.
+            </remarks>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.Headers">
+            <summary>
+            Gets the set of headers for this call.
+            </summary>
+            <remarks>
+            This dictionary is expected to compare keys case-insensitively.
+            </remarks>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationContext.RequestDeadline">
+            <summary>
+            Gets the deadline for the operation handler method. This is the time by which the method should
+            complete. This is not the operation's deadline.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.OperationHandler">
+            <summary>
+            Helpers for <see cref="T:NexusRpc.Handlers.IOperationHandler`2"/>s.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationHandler.Sync``2(System.Func{NexusRpc.Handlers.OperationStartContext,``0,System.Threading.Tasks.Task{``1}})">
+            <summary>
+            Create a synchronous (start-only) operation from the given async lambda.
+            </summary>
+            <typeparam name="TInput">Operation input type.</typeparam>
+            <typeparam name="TResult">Operation result type.</typeparam>
+            <param name="apply">Lambda that is invoked on each operation start.</param>
+            <returns>Operation handler that only supports start with synchronous response.</returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationHandler.Sync``2(System.Func{NexusRpc.Handlers.OperationStartContext,``0,``1})">
+            <summary>
+            Create a synchronous (start-only) operation from the given lambda.
+            </summary>
+            <typeparam name="TInput">Operation input type.</typeparam>
+            <typeparam name="TResult">Operation result type.</typeparam>
+            <param name="apply">Lambda that is invoked on each operation start.</param>
+            <returns>Operation handler that only supports start with synchronous response.</returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationHandler.WrapAsGenericHandler``2(NexusRpc.Handlers.IOperationHandler{``0,``1})">
+            <summary>
+            Wrap the given handler in a generic form.
+            </summary>
+            <typeparam name="TInput">Handler input type.</typeparam>
+            <typeparam name="TResult">Handler output type.</typeparam>
+            <param name="handler">Handler instance to wrap in a generic form.</param>
+            <returns>A generic wrapper of the operation handler.</returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationHandler.WrapAsGenericHandler(System.Object,System.Type)">
+            <summary>
+            Wrap the given handler in a generic form.
+            </summary>
+            <param name="handler">An instance of <see cref="T:NexusRpc.Handlers.IOperationHandler`2"/> to
+            wrap in a generic form.</param>
+            <param name="interfaceType"><see cref="T:NexusRpc.Handlers.IOperationHandler`2"/> type with
+            its generic arguments.</param>
+            <returns>A generic wrapper of the operation handler.</returns>
+        </member>
+        <member name="T:NexusRpc.Handlers.OperationStartContext">
+            <summary>
+            Context provided when start is called.
+            </summary>
+            <param name="Service">Service name.</param>
+            <param name="Operation">Operation name.</param>
+            <param name="CancellationToken">Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</param>
+            <param name="RequestId">Unique identifier for this start call for deduplication.</param>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationStartContext.#ctor(System.String,System.String,System.Threading.CancellationToken,System.String)">
+            <summary>
+            Context provided when start is called.
+            </summary>
+            <param name="Service">Service name.</param>
+            <param name="Operation">Operation name.</param>
+            <param name="CancellationToken">Cancellation token for when this specific call is
+            canceled (not to be confused with operation cancellation).</param>
+            <param name="RequestId">Unique identifier for this start call for deduplication.</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartContext.RequestId">
+            <summary>Unique identifier for this start call for deduplication.</summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartContext.CallbackUrl">
+            <summary>
+            Gets the ptional callback for asynchronous operations to deliver results to.
+            </summary>
+            <remarks>
+            If this is present and the implementation is an asynchronous operation, the
+            implementation should ensure this callback is invoked with the result upon completion.
+            </remarks>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartContext.CallbackHeaders">
+            <summary>
+            Gets headers to use on the callback if <see cref="P:NexusRpc.Handlers.OperationStartContext.CallbackUrl"/> is used.
+            </summary>
+            <remarks>
+            This dictionary is expected to compare keys case-insensitively.
+            </remarks>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartContext.InboundLinks">
+            <summary>
+            Gets links with arbitrary caller information.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.OperationStartResult">
+            <summary>
+            Helper for results of an operation start.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationStartResult.SyncResult``1(``0)">
+            <summary>
+            Create sync result with fixed result value.
+            </summary>
+            <typeparam name="TResult">Result type.</typeparam>
+            <param name="resultValue">Synchronous result value.</param>
+            <returns>Start result with the result value.</returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationStartResult.AsyncResult``1(System.String)">
+            <summary>
+            Create an async result with a token.
+            </summary>
+            <typeparam name="TResult">Result type, unused.</typeparam>
+            <param name="asyncOperationToken">Token.</param>
+            <returns>Start result with an async token.</returns>
+        </member>
+        <member name="T:NexusRpc.Handlers.OperationStartResult`1">
+            <summary>
+            Representation of a start result.
+            </summary>
+            <typeparam name="T">Result type.</typeparam>
+        </member>
+        <member name="M:NexusRpc.Handlers.OperationStartResult`1.#ctor(`0,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.OperationStartResult`1"/> class.
+            </summary>
+            <param name="syncResultValue">Sync result value if any.</param>
+            <param name="asyncOperationToken">Async result token if any.</param>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartResult`1.SyncResultValue">
+            <summary>
+            Gets the sync result value. May be null if set as null _or_ this result is async. Use
+            <see cref="P:NexusRpc.Handlers.OperationStartResult`1.IsSync"/> to determine whether result is sync or async, not this value.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartResult`1.AsyncOperationToken">
+            <summary>
+            Gets the async token if async, or null if sync.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.OperationStartResult`1.IsSync">
+            <summary>
+            Gets a value indicating whether the result is sync.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.Handlers.ServiceHandlerInstance">
+            <summary>
+            Representation of a service handler instance with instantiated operation handlers. Users
+            should use <see cref="M:NexusRpc.Handlers.ServiceHandlerInstance.FromInstance(System.Object)"/> to get an instance.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.ServiceHandlerInstance.#ctor(NexusRpc.ServiceDefinition,System.Collections.Generic.IReadOnlyDictionary{System.String,NexusRpc.Handlers.IOperationHandler{System.Object,System.Object}})">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.Handlers.ServiceHandlerInstance"/> class.
+            </summary>
+            <param name="definition">Definition for this service.</param>
+            <param name="operationHandlers">All instantiated operation handlers, keyed by operation
+            name.</param>
+            <remarks>
+            This is not commonly used, users should prefer <see cref="M:NexusRpc.Handlers.ServiceHandlerInstance.FromInstance(System.Object)"/> with an
+            instantiated instance of a class with a <see cref="T:NexusRpc.Handlers.NexusServiceHandlerAttribute"/>
+            attribute. This constructor does minimal validation on operation handlers.
+            </remarks>
+        </member>
+        <member name="P:NexusRpc.Handlers.ServiceHandlerInstance.Definition">
+            <summary>
+            Gets the service definition.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.Handlers.ServiceHandlerInstance.OperationHandlers">
+            <summary>
+            Gets the operation handlers, keyed by operation name.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.Handlers.ServiceHandlerInstance.FromInstance(System.Object)">
+            <summary>
+            Create a service handler instance from an instance of a class with a
+            <see cref="T:NexusRpc.Handlers.NexusServiceHandlerAttribute"/> attribute. This is the primary way to create
+            a service instance.
+            </summary>
+            <param name="instance">Instance of service handler class.</param>
+            <returns>Service handler instance.</returns>
+        </member>
+        <member name="M:NexusRpc.Handlers.ServiceHandlerInstance.FromInstance(System.Object,System.Collections.Generic.IReadOnlyCollection{NexusRpc.Handlers.IMethodExtension})">
+            <summary>
+            Create a service handler instance from an instance of a class with a
+            <see cref="T:NexusRpc.Handlers.NexusServiceHandlerAttribute"/> attribute, using the given method extensions
+            to recognize additional handler attributes.
+            </summary>
+            <param name="instance">Instance of service handler class.</param>
+            <param name="methodExtensions">
+            Extensions used to identify additional operation handlers. They are evaluated in order for
+            methods that match an operation definition by name and do not have a
+            <see cref="T:NexusRpc.Handlers.NexusOperationHandlerAttribute"/>. A method ending in <c>Async</c> may match an
+            operation without that suffix. The first extension whose <see cref="M:NexusRpc.Handlers.IMethodExtension.Extract(System.Object,System.Reflection.MethodInfo,NexusRpc.OperationDefinition)"/>
+            method returns a non-null value claims the method. Registering the same operation name more
+            than once throws an <see cref="T:System.ArgumentException"/>.
+            </param>
+            <returns>Service handler instance.</returns>
+        </member>
+        <member name="T:NexusRpc.ISerializer">
+            <summary>
+            Serializer for Nexus bytes to/from .NET values.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.ISerializer.SerializeAsync(System.Object)">
+            <summary>
+            Serialize the given value as content. This is always called even for absent type/value
+            (absent parameter or void return type).
+            </summary>
+            <param name="value">Value to convert. The value will be <see cref="T:NexusRpc.Handlers.NoValue"/> to
+            represent absence of a type/value (i.e. absent
+            parameter or void return type).</param>
+            <returns>Task with raw content.</returns>
+        </member>
+        <member name="M:NexusRpc.ISerializer.DeserializeAsync(NexusRpc.ISerializer.Content,System.Type)">
+            <summary>
+            Deserialize the given content into an object of the given type or null. This is always
+            called even for absent type/value (absent parameter or void return type).
+            </summary>
+            <param name="content">Content to convert.</param>
+            <param name="type">Type to deserialize into. This is the <see cref="T:NexusRpc.Handlers.NoValue"/>
+            type to represent absence of a type/value (i.e. absent parameter or void return type).
+            </param>
+            <returns>Task with created object of the given type.</returns>
+        </member>
+        <member name="T:NexusRpc.ISerializer.Content">
+            <summary>
+            Raw byte content for use by a serializer.
+            </summary>
+            <param name="Data">Byte array of data.</param>
+            <param name="Headers">Optional headers.</param>
+        </member>
+        <member name="M:NexusRpc.ISerializer.Content.#ctor(System.Byte[],System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})">
+            <summary>
+            Raw byte content for use by a serializer.
+            </summary>
+            <param name="Data">Byte array of data.</param>
+            <param name="Headers">Optional headers.</param>
+        </member>
+        <member name="P:NexusRpc.ISerializer.Content.Data">
+            <summary>Byte array of data.</summary>
+        </member>
+        <member name="P:NexusRpc.ISerializer.Content.Headers">
+            <summary>Optional headers.</summary>
+        </member>
+        <member name="T:NexusRpc.NexusLink">
+            <summary>
+            A Nexus link.
+            </summary>
+            <param name="Uri">URI for the link.</param>
+            <param name="Type">Type to help decode the link.</param>
+        </member>
+        <member name="M:NexusRpc.NexusLink.#ctor(System.Uri,System.String)">
+            <summary>
+            A Nexus link.
+            </summary>
+            <param name="Uri">URI for the link.</param>
+            <param name="Type">Type to help decode the link.</param>
+        </member>
+        <member name="P:NexusRpc.NexusLink.Uri">
+            <summary>URI for the link.</summary>
+        </member>
+        <member name="P:NexusRpc.NexusLink.Type">
+            <summary>Type to help decode the link.</summary>
+        </member>
+        <member name="T:NexusRpc.NexusOperationAttribute">
+            <summary>
+            Attribute put on interface methods of a <see cref="T:NexusRpc.NexusServiceAttribute"/> interface. If
+            the interface method is inherited/overridden, all must have the same matching attributes.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.NexusOperationAttribute.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.NexusOperationAttribute"/> class with the
+            default name. See <see cref="P:NexusRpc.NexusOperationAttribute.Name" />.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.NexusOperationAttribute.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.NexusOperationAttribute"/> class with the
+            given name.
+            </summary>
+            <param name="name">Nexus operation name to use. See <see cref="P:NexusRpc.NexusOperationAttribute.Name" />.</param>
+        </member>
+        <member name="P:NexusRpc.NexusOperationAttribute.Name">
+            <summary>
+            Gets the Nexus operation name. If this is unset, it defaults to the unqualified method
+            name.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.NexusServiceAttribute">
+            <summary>
+            Attribute to put on an interface representing the contract of a Nexus service. Interface
+            methods will have the <see cref="T:NexusRpc.NexusOperationAttribute"/> attribute.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.NexusServiceAttribute.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.NexusServiceAttribute"/> class with the
+            default name. See <see cref="P:NexusRpc.NexusServiceAttribute.Name" />.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.NexusServiceAttribute.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.NexusServiceAttribute"/> class with the
+            given name.
+            </summary>
+            <param name="name">Nexus service name to use. See <see cref="P:NexusRpc.NexusServiceAttribute.Name" />.</param>
+        </member>
+        <member name="P:NexusRpc.NexusServiceAttribute.Name">
+            <summary>
+            Gets the Nexus service name. If this is unset, it defaults to the unqualified type name
+            of this interface. If the first character is a capital "I" followed by another capital
+            letter, the "I" is trimmed when creating the default name.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.OperationDefinition">
+            <summary>
+            Definition of a Nexus service operation. Most users do not instantiate this directly, it is
+            implicitly instantiated by the system. For those that do, <see cref="M:NexusRpc.OperationDefinition.FromMethod(System.Reflection.MethodInfo)"/> is the
+            common way to obtain a definition from an interface method.
+            </summary>
+            <param name="Name">Operation name.</param>
+            <param name="InputType">Input type. If there is no input type (i.e. no parameter), this is
+            <c>typeof(void)</c>.</param>
+            <param name="OutputType">Output type. If there is no output type (i.e. returns void), this
+            is <c>typeof(void)</c>.</param>
+        </member>
+        <member name="M:NexusRpc.OperationDefinition.#ctor(System.String,System.Type,System.Type)">
+            <summary>
+            Definition of a Nexus service operation. Most users do not instantiate this directly, it is
+            implicitly instantiated by the system. For those that do, <see cref="M:NexusRpc.OperationDefinition.FromMethod(System.Reflection.MethodInfo)"/> is the
+            common way to obtain a definition from an interface method.
+            </summary>
+            <param name="Name">Operation name.</param>
+            <param name="InputType">Input type. If there is no input type (i.e. no parameter), this is
+            <c>typeof(void)</c>.</param>
+            <param name="OutputType">Output type. If there is no output type (i.e. returns void), this
+            is <c>typeof(void)</c>.</param>
+        </member>
+        <member name="P:NexusRpc.OperationDefinition.Name">
+            <summary>Operation name.</summary>
+        </member>
+        <member name="P:NexusRpc.OperationDefinition.InputType">
+            <summary>Input type. If there is no input type (i.e. no parameter), this is
+            <c>typeof(void)</c>.</summary>
+        </member>
+        <member name="P:NexusRpc.OperationDefinition.OutputType">
+            <summary>Output type. If there is no output type (i.e. returns void), this
+            is <c>typeof(void)</c>.</summary>
+        </member>
+        <member name="P:NexusRpc.OperationDefinition.MethodInfo">
+            <summary>
+            Gets the reflected interface method this definition is for if any.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.OperationDefinition.FromMethod(System.Reflection.MethodInfo)">
+            <summary>
+            Create an operation definition from the given reflected interface method.
+            </summary>
+            <param name="method">Interface method.</param>
+            <returns>Operation definition.</returns>
+        </member>
+        <member name="T:NexusRpc.OperationException">
+            <summary>
+            Operation failed or was canceled.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.OperationException.State">
+            <summary>
+            Gets the operation state.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.OperationException.StackTrace">
+            <summary>
+            Gets the stack trace. If an explicit stack trace was provided, returns that;
+            otherwise returns the runtime stack trace.
+            </summary>
+        </member>
+        <member name="P:NexusRpc.OperationException.OriginalFailure">
+            <summary>
+            Gets the optional original failure information.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.OperationException.CreateFailed(System.String,System.Exception,System.String,NexusRpc.FailureInfo)">
+            <summary>
+            Create an operation exception representing an operation failure.
+            </summary>
+            <param name="message">Failure message.</param>
+            <param name="innerException">Inner exception if any.</param>
+            <param name="stackTrace">Optional stack trace string.</param>
+            <param name="originalFailure">Optional original failure information.</param>
+            <returns>Operation exception.</returns>
+        </member>
+        <member name="M:NexusRpc.OperationException.CreateCanceled(System.String,System.Exception,System.String,NexusRpc.FailureInfo)">
+            <summary>
+            Create an operation exception representing an canceled operation.
+            </summary>
+            <param name="message">Failure message.</param>
+            <param name="innerException">Inner exception if any.</param>
+            <param name="stackTrace">Optional stack trace string.</param>
+            <param name="originalFailure">Optional original failure information.</param>
+            <returns>Operation exception.</returns>
+        </member>
+        <member name="T:NexusRpc.OperationState">
+            <summary>
+            State an operation can be in.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.OperationState.Running">
+            <summary>
+            Indicates an operation is started and not yet completed.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.OperationState.Succeeded">
+            <summary>
+            Indicates an operation completed successfully.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.OperationState.Failed">
+            <summary>
+            Indicates an operation completed as failed.
+            </summary>
+        </member>
+        <member name="F:NexusRpc.OperationState.Canceled">
+            <summary>
+            Indicates an operation completed as canceled.
+            </summary>
+        </member>
+        <member name="T:NexusRpc.ServiceDefinition">
+            <summary>
+            Definition of a Nexus service. Most users do not instantiate this directly, it is implicitly
+            instantiated by the system. For those that do, <see cref="M:NexusRpc.ServiceDefinition.FromType(System.Type)"/> is the common way to
+            obtain a definition from an interface.
+            </summary>
+            <param name="Name">Service name.</param>
+            <param name="Operations">Collection of operation definitions, keyed by operation name.
+            </param>
+        </member>
+        <member name="M:NexusRpc.ServiceDefinition.#ctor(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,NexusRpc.OperationDefinition})">
+            <summary>
+            Definition of a Nexus service. Most users do not instantiate this directly, it is implicitly
+            instantiated by the system. For those that do, <see cref="M:NexusRpc.ServiceDefinition.FromType(System.Type)"/> is the common way to
+            obtain a definition from an interface.
+            </summary>
+            <param name="Name">Service name.</param>
+            <param name="Operations">Collection of operation definitions, keyed by operation name.
+            </param>
+        </member>
+        <member name="P:NexusRpc.ServiceDefinition.Name">
+            <summary>Service name.</summary>
+        </member>
+        <member name="P:NexusRpc.ServiceDefinition.Operations">
+            <summary>Collection of operation definitions, keyed by operation name.
+            </summary>
+        </member>
+        <member name="M:NexusRpc.ServiceDefinition.#ctor(System.String,System.Collections.Generic.IEnumerable{NexusRpc.OperationDefinition})">
+            <summary>
+            Initializes a new instance of the <see cref="T:NexusRpc.ServiceDefinition"/> class. This is a
+            helper to convert a collection of operations into a dictionary.
+            </summary>
+            <param name="name">Service name.</param>
+            <param name="operations">Collection of operation definitions.</param>
+        </member>
+        <member name="M:NexusRpc.ServiceDefinition.FromType``1">
+            <summary>
+            Create a service definition from an interface type. This is memoized by type to make
+            successive calls quick.
+            </summary>
+            <typeparam name="T">Interface type.</typeparam>
+            <returns>Service definition for the type.</returns>
+        </member>
+        <member name="M:NexusRpc.ServiceDefinition.FromType(System.Type)">
+            <summary>
+            Create a service definition from an interface type. This is memoized by type to make
+            successive calls quick.
+            </summary>
+            <param name="type">Interface type.</param>
+            <returns>Service definition for the type.</returns>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.IsExternalInit">
+            <summary>
+            Needed for init-only properties to work on older .NET versions.
+            </summary>
+        </member>
+    </members>
+</doc>

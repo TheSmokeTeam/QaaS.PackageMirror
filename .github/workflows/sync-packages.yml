@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - .github/workflows/**
+      - .github/scripts/**
       - QaaS.PackageMirror/**
       - QaaS.PackageMirror.ConfigurationStub/**
       - QaaS.PackageMirror.FamilySchemas/**
@@ -29,6 +30,24 @@ on:
         required: true
         type: boolean
         default: false
+      framework_beta_tag:
+        description: Exact Framework x.y.z-beta.N tag (leave beta inputs empty for stable)
+        type: string
+      framework_run_id:
+        description: Framework successful tag-push CI run ID
+        type: string
+      runner_beta_tag:
+        description: Exact Runner x.y.z-beta.N tag
+        type: string
+      runner_run_id:
+        description: Runner successful tag-push CI run ID
+        type: string
+      docs_beta_tag:
+        description: Final beta sync only — exact qaas-docs x.y.z-beta.N tag
+        type: string
+      docs_run_id:
+        description: Final beta sync only — successful tagged docs.yml run ID
+        type: string
 
 permissions:
   contents: write
@@ -73,10 +92,23 @@ jobs:
         shell: pwsh
         env:
           PACKAGE_MIRROR_TOKEN: ${{ secrets.PACKAGE_MIRROR_TOKEN }}
+          GH_TOKEN: ${{ secrets.PACKAGE_MIRROR_TOKEN }}
+          FRAMEWORK_BETA_TAG: ${{ inputs.framework_beta_tag }}
+          FRAMEWORK_RUN_ID: ${{ inputs.framework_run_id }}
+          RUNNER_BETA_TAG: ${{ inputs.runner_beta_tag }}
+          RUNNER_RUN_ID: ${{ inputs.runner_run_id }}
+          DOCS_BETA_TAG: ${{ inputs.docs_beta_tag }}
+          DOCS_RUN_ID: ${{ inputs.docs_run_id }}
         run: |
+          $extra = @()
+          if ($env:FRAMEWORK_BETA_TAG -or $env:FRAMEWORK_RUN_ID -or $env:RUNNER_BETA_TAG -or $env:RUNNER_RUN_ID -or $env:DOCS_BETA_TAG -or $env:DOCS_RUN_ID) {
+            $pinsRoot = Join-Path $env:RUNNER_TEMP 'beta-inputs'
+            ./.github/scripts/Resolve-BetaArtifacts.ps1 -OutputRoot $pinsRoot
+            $extra = @('--beta-pins', (Join-Path $pinsRoot 'mirror-beta-provenance.json'))
+          }
           dotnet run --project .\QaaS.PackageMirror.Tools\QaaS.PackageMirror.Tools.csproj -- `
             sync-restored-packages `
-            --github-token $env:PACKAGE_MIRROR_TOKEN
+            --github-token $env:PACKAGE_MIRROR_TOKEN @extra
 
       - name: Validate mirror outputs
         if: github.event_name == 'workflow_dispatch'
@@ -125,12 +157,21 @@ jobs:
           "has_changes=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Push updated mirror contents
-        if: steps.mirror_commit.outputs.has_changes == 'true'
+        if: steps.mirror_commit.outputs.has_changes == 'true' && !inputs.framework_beta_tag
         shell: pwsh
         run: |
           git fetch origin $env:GITHUB_REF_NAME
           git pull --rebase origin $env:GITHUB_REF_NAME
           git push origin HEAD:$env:GITHUB_REF_NAME
+
+      - name: Tag beta snapshot without changing stable mirror contents
+        if: inputs.framework_beta_tag && inputs.publish_release && !inputs.docs_drift_check_only
+        shell: pwsh
+        run: |
+          $tag = "mirror-beta-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          git tag $tag HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push origin "refs/tags/$tag"
 
       - name: Prepare sanitized source archives
         if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.docs_drift_check_only
@@ -142,6 +183,7 @@ jobs:
 
           function Get-StateTag([string]$FileName) {
             $state = Get-Content (Join-Path $PWD "state\$FileName") -Raw | ConvertFrom-Json
+            if ($state.commit) { return [string]$state.commit }
             return [string]$state.tag
           }
 
@@ -238,7 +280,7 @@ jobs:
 
       - name: Download latest qaas-docs ZIM
         id: docs_zim
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.docs_drift_check_only
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.docs_drift_check_only && !inputs.framework_beta_tag
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.PACKAGE_MIRROR_TOKEN }}
@@ -299,19 +341,26 @@ jobs:
           Write-Host "Downloaded qaas-docs ZIM asset: $($zimFiles[0].FullName)"
 
       - name: Publish mirror release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.docs_drift_check_only && steps.docs_zim.outputs.ready == 'true'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.docs_drift_check_only && (steps.docs_zim.outputs.ready == 'true' || inputs.framework_beta_tag)
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.PACKAGE_MIRROR_TOKEN }}
+          FRAMEWORK_BETA_TAG: ${{ inputs.framework_beta_tag }}
+          DOCS_BETA_TAG: ${{ inputs.docs_beta_tag }}
         run: |
+          $docs = @('--docs-zim-root', (Join-Path $PWD $env:DOCS_ZIM_ROOT))
+          if ($env:FRAMEWORK_BETA_TAG) {
+            $pinsRoot = Join-Path $env:RUNNER_TEMP 'beta-inputs'
+            $docs = @('--beta-pins', (Join-Path $pinsRoot 'mirror-beta-provenance.json'), '--release-tag', "mirror-beta-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT")
+            if ($env:DOCS_BETA_TAG) { $docs += @('--docs-zim-root', (Join-Path $pinsRoot 'docs')) }
+          }
           dotnet run --project .\QaaS.PackageMirror.Tools\QaaS.PackageMirror.Tools.csproj -- `
             publish-mirror-release `
             --workspace-root $PWD `
             --github-repository $env:GITHUB_REPOSITORY `
             --branch-name $env:GITHUB_REF_NAME `
             --source-archives-root (Join-Path $PWD $env:SOURCE_ARCHIVES_ROOT) `
-            --docs-zim-root (Join-Path $PWD $env:DOCS_ZIM_ROOT) `
-            --github-token $env:GITHUB_TOKEN
+            --github-token $env:GITHUB_TOKEN @docs
 
       - name: Decide whether to sync docs
         id: docs_sync
@@ -323,7 +372,7 @@ jobs:
             if [[ "${{ inputs.docs_drift_check_only }}" == "true" ]]; then
               enabled=true
               check_only=true
-            elif [[ "${{ inputs.create_docs_pr }}" == "true" ]]; then
+            elif [[ "${{ inputs.create_docs_pr }}" == "true" && "${{ inputs.docs_beta_tag != '' }}" != "true" ]]; then
               enabled=true
             fi
           elif [[ "${{ steps.mirror_commit.outputs.has_changes }}" == "true" ]]; then
@@ -341,6 +390,7 @@ jobs:
         run: |
           function Get-StateTag([string]$FileName) {
             $state = Get-Content (Join-Path $PWD "state\$FileName") -Raw | ConvertFrom-Json
+            if ($state.commit) { return [string]$state.commit }
             return [string]$state.tag
           }
 
@@ -634,7 +684,7 @@ jobs:
   trigger-graph-update:
     name: Trigger QaaS graph update
     needs: sync-release-and-docs
-    if: github.event_name == 'workflow_dispatch' && !inputs.docs_drift_check_only
+    if: github.event_name == 'workflow_dispatch' && !inputs.docs_drift_check_only && !inputs.framework_beta_tag
     runs-on: ubuntu-latest
 
     steps:

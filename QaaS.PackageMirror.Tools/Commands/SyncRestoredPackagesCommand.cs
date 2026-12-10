@@ -67,6 +67,8 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
         }
 
         var workspaceRoot = FindRepositoryRoot();
+        var pinsPath = arguments.GetOptionalPath("--beta-pins");
+        var snapshot = pinsPath is null ? null : BetaSnapshot.Read(pinsPath);
         var incomingRoot = Path.Combine(workspaceRoot, "incoming");
         var combinedRoot = Path.Combine(incomingRoot, "combined");
         var stateRoot = Path.Combine(workspaceRoot, "state");
@@ -84,6 +86,27 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
         {
             var repositoryKey = trackedRepository.SourceRepository.Replace('/', '_');
             var artifactExtractRoot = Path.Combine(incomingRoot, repositoryKey);
+
+            if (snapshot is not null)
+            {
+                var pin = snapshot.Sources.SingleOrDefault(s => s.Repository == trackedRepository.SourceRepository);
+                if (pin is null)
+                {
+                    if (!TryPreserveExistingRepositoryPackages(workspaceRoot, stateRoot, stagedStateRoot,
+                            combinedRoot, trackedRepository.SourceRepository))
+                        throw new InvalidDataException($"Cannot reproduce saved mirror state for {trackedRepository.SourceRepository}.");
+                }
+                else
+                {
+                    var restored = Path.Combine(Path.GetDirectoryName(pinsPath!)!, pin.Repository.Split('/')[1]);
+                    CopyPackageTree(restored, combinedRoot);
+                    WriteStateFile(stagedStateRoot, pin.Repository, pin.Tag,
+                        $"https://github.com/{pin.Repository}/actions/runs/{pin.RunId}", pin.RunId,
+                        GetPackageVersions(restored), pin.Commit);
+                }
+                processedRepositories.Add(trackedRepository.SourceRepository);
+                continue;
+            }
 
             switch (trackedRepository.SourceKind)
             {
@@ -152,7 +175,9 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
                             continue;
                         }
 
-                        if (!IsAcceptedTag(metadata.Tag, trackedRepository.AllowPrerelease))
+                        if (!IsAcceptedTag(metadata.Tag, trackedRepository.AllowPrerelease) ||
+                            (trackedRepository.SourceRepository is "TheSmokeTeam/QaaS.Framework" or "TheSmokeTeam/QaaS.Runner" &&
+                             metadata.Tag.Contains("-beta.", StringComparison.OrdinalIgnoreCase)))
                         {
                             metadata = null;
                             continue;
@@ -253,6 +278,8 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
             return 0;
         }
 
+        if (snapshot is not null)
+            snapshot.ApplyProducerPackages(Path.GetDirectoryName(pinsPath!)!, combinedRoot);
         var fullSyncTag = DateTimeOffset.UtcNow.ToString("yyyyMMdd-HHmmss");
         var githubRepository = Environment.GetEnvironmentVariable("GITHUB_REPOSITORY");
         var githubRunId = Environment.GetEnvironmentVariable("GITHUB_RUN_ID");
@@ -287,6 +314,7 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
             workspaceRoot
         );
 
+        snapshot?.VerifyOutput(workspaceRoot);
         await new GenerateFamilySchemasCommand().ExecuteAsync(
             CommandArguments.Parse([
                 "--mirror-root",
@@ -718,7 +746,8 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
         string tag,
         string origin,
         string runId,
-        List<StatePackage> packages
+        List<StatePackage> packages,
+        string? commit = null
     )
     {
         var statePath = Path.Combine(stateRoot, $"{repository.Replace('/', '_')}.json");
@@ -728,6 +757,7 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
             Tag = tag,
             Origin = origin,
             RunId = runId,
+            Commit = commit,
             Packages = packages,
         };
 
@@ -993,6 +1023,8 @@ internal sealed class SyncRestoredPackagesCommand : ICommandHandler
 
     private sealed class StateFile
     {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Commit { get; set; }
         public string Repository { get; set; } = string.Empty;
         public string Tag { get; set; } = string.Empty;
         public string Origin { get; set; } = string.Empty;

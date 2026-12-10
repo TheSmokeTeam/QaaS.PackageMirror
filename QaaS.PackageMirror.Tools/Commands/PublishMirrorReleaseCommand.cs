@@ -119,6 +119,8 @@ internal sealed class PublishMirrorReleaseCommand : ICommandHandler
         var githubToken = arguments.GetOptionalValue("--github-token");
         var sourceArchivesRoot = arguments.GetOptionalPath("--source-archives-root");
         var docsZimRoot = arguments.GetOptionalPath("--docs-zim-root");
+        var betaProvenance = arguments.GetOptionalPath("--beta-pins");
+        var beta = betaProvenance is not null;
         var skipPublish = arguments.HasFlag("--skip-publish");
 
         if (string.IsNullOrWhiteSpace(githubRepository))
@@ -143,7 +145,15 @@ internal sealed class PublishMirrorReleaseCommand : ICommandHandler
         EnsureDirectoryExists(notQaasPackagesRoot, "non-QaaS packages directory");
         var schemaAssets = GetSchemaAssets(schemasRoot);
         var sourceArchivePaths = GetSourceArchivePaths(sourceArchivesRoot);
-        var docsZimSourcePath = GetDocsZimSourcePath(docsZimRoot, required: !skipPublish);
+        var docsZimSourcePath = GetDocsZimSourcePath(docsZimRoot, required: !skipPublish && !beta);
+        if (beta)
+        {
+            var snapshot = BetaSnapshot.Read(betaProvenance!);
+            snapshot.VerifyOutput(workspaceRoot);
+            snapshot.VerifyDocs(docsZimRoot);
+            if (releaseTag is null || !System.Text.RegularExpressions.Regex.IsMatch(releaseTag, @"\Amirror-beta-[0-9]+-[0-9]+\z"))
+                throw new InvalidOperationException("A beta snapshot requires an immutable mirror-beta-<run>-<attempt> tag.");
+        }
 
         var israelTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Israel Standard Time");
         var releaseTime = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, israelTimeZone);
@@ -196,7 +206,16 @@ internal sealed class PublishMirrorReleaseCommand : ICommandHandler
                 schemaAssetPaths,
                 sourceArchivePaths,
                 docsZimReleasePath
-            );
+            ).ToList();
+            if (beta)
+            {
+                releaseAssetPaths.Add(betaProvenance!);
+                if (docsZimRoot is not null)
+                {
+                    var image = Path.Combine(docsZimRoot, DocsZimContract.ImageArchiveFileName);
+                    releaseAssetPaths.Add(image);
+                }
+            }
 
             var qaasPackageMap = BuildQaasPackageMap(qaasPackagesRoot, releaseQaasPackageVersions);
             File.WriteAllText(notesPath, BuildReleaseNotes(stateRoot, qaasPackageMap));
@@ -266,10 +285,10 @@ internal sealed class PublishMirrorReleaseCommand : ICommandHandler
                     "--target",
                     branchName,
                     "--title",
-                    releaseName,
+                    beta ? releaseTag : releaseName,
                     "--notes-file",
                     notesPath,
-                    "--latest",
+                    .. (beta ? new[] { "--prerelease", "--latest=false", "--verify-tag" } : new[] { "--latest" }),
                 ],
                 workspaceRoot,
                 environment

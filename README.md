@@ -23,6 +23,20 @@ Version: X.X.X -> X.X.X
 Origin: <workflow run URL>
 ```
 
+## Download files for offline use
+
+Run [`DownloadQaaSOffline.ps1`](DownloadQaaSOffline.ps1) in PowerShell to download the ZIP and ZIM assets attached to a public PackageMirror release. It uses GitHub's latest release by default. Pass a release tag to download a specific version.
+
+```powershell
+# Latest release
+.\DownloadQaaSOffline.ps1
+
+# Specific release tag
+.\DownloadQaaSOffline.ps1 -Tag '<release-tag>'
+```
+
+Files are saved in `qaas-mirror/<release-tag>/` under your current working directory. The script tries `curl.exe` first and uses PowerShell's `Invoke-WebRequest` if curl is unavailable or fails. Both use HTTPS with certificate verification and work without GitHub CLI or sign-in.
+
 ## Tracked source repositories
 
 - TheSmokeTeam/QaaS.Common.Assertions

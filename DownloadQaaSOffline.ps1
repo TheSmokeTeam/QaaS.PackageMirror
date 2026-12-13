@@ -22,10 +22,10 @@ $folder = Join-Path 'qaas-mirror' $release.tag_name
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
 Write-Host "Downloading $($assets.Count) files from $($release.tag_name) to $folder"
 
-$urls = $assets.browser_download_url
+$urls = @($assets.browser_download_url)
 Push-Location -LiteralPath $folder
 try {
-    curl.exe --fail-early --fail --location --retry 3 --remote-name-all @urls
+    curl.exe --fail-early --fail --location --retry 3 --retry-all-errors --remote-name-all @urls
     if ($LASTEXITCODE -ne 0) {
         throw "Download failed (curl exit code $LASTEXITCODE)."
     }

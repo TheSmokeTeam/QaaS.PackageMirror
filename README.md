@@ -25,17 +25,17 @@ Origin: <workflow run URL>
 
 ## Download files for offline use
 
-Run [`DownloadQaaSOffline.ps1`](DownloadQaaSOffline.ps1) in PowerShell to download the ZIP and ZIM assets attached to a public PackageMirror release. It uses GitHub's latest release by default. Pass a release tag to download a specific version.
+The [`latestRelease/`](latestRelease/) folder on `master` contains the assets attached to GitHub's latest stable PackageMirror release. The snapshot workflow verifies the assets and replaces the folder after a stable release is published. Older releases remain available on the repository's Releases page.
 
-```powershell
-# Latest release
-.\DownloadQaaSOffline.ps1
-
-# Specific release tag
-.\DownloadQaaSOffline.ps1 -Tag '<release-tag>'
+```sh
+git lfs install
+git clone --depth 1 --filter=blob:none --sparse https://github.com/TheSmokeTeam/QaaS.PackageMirror.git
+cd QaaS.PackageMirror
+git sparse-checkout set latestRelease
+git lfs pull --include="latestRelease/**"
 ```
 
-Files are saved in `qaas-mirror/<release-tag>/` under your current working directory. The script tries `curl.exe` first and uses PowerShell's `Invoke-WebRequest` if curl is unavailable or fails. Both use HTTPS with certificate verification and work without GitHub CLI or sign-in.
+ZIP and ZIM files use Git LFS. Normal Git history and LFS storage can retain previous versions. Maintainers can rerun the **Snapshot latest release** workflow on `master` to refresh or repair the current snapshot.
 
 ## Tracked source repositories
 
@@ -59,7 +59,7 @@ Each source repository CI workflow should:
 
 ## Mirror workflow behavior
 
-`sync-packages.yml` is the only workflow in this repository. It runs:
+`sync-packages.yml` runs:
 
 - a fast validation path on pushes to `master` that touch the mirror workflow or implementation
 - the full mirror sync on manual `workflow_dispatch`

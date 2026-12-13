@@ -1,0 +1,70 @@
+name: Snapshot latest release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot-latest-release
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: (github.event_name == 'release' && !github.event.release.prerelease) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+
+      - name: Verify and push latest release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git lfs install --local
+
+          metadata="$RUNNER_TEMP/latest-release.json"
+          assets="$(mktemp -d)"
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$metadata"
+          tag="$(jq -er '.tag_name' "$metadata")"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*' --dir "$assets"
+
+          python3 - "$metadata" "$assets" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+
+          release = json.loads(Path(sys.argv[1]).read_text())
+          directory = Path(sys.argv[2])
+          expected = {asset["name"]: asset for asset in release["assets"]}
+          if not expected or {path.name for path in directory.iterdir()} != expected.keys():
+              raise SystemExit("Downloaded files do not match the release asset list.")
+          for name, asset in expected.items():
+              path = directory / name
+              if path.stat().st_size != asset["size"]:
+                  raise SystemExit(f"Size mismatch for {name}")
+              with path.open("rb") as stream:
+                  digest = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+              if asset.get("digest") and digest != asset["digest"]:
+                  raise SystemExit(f"SHA-256 mismatch for {name}")
+          print(f"Verified {len(expected)} assets from {release['tag_name']}.")
+          PY
+
+          git rm -r --ignore-unmatch -- latestRelease
+          mkdir -p latestRelease
+          cp -a "$assets/." latestRelease/
+          git add -- latestRelease
+          if git diff --cached --quiet; then
+            echo "latestRelease already matches $tag."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "mirror: snapshot release $tag"
+          git push origin HEAD:master

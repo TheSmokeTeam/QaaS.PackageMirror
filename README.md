@@ -23,20 +23,6 @@ Version: X.X.X -> X.X.X
 Origin: <workflow run URL>
 ```
 
-## Download files for offline use
-
-The [`latestRelease/`](latestRelease/) folder on `master` contains the assets attached to GitHub's latest stable PackageMirror release. The snapshot workflow verifies the assets and replaces the folder after a stable release is published. Older releases remain available on the repository's Releases page.
-
-```sh
-git lfs install
-git clone --depth 1 --filter=blob:none --sparse https://github.com/TheSmokeTeam/QaaS.PackageMirror.git
-cd QaaS.PackageMirror
-git sparse-checkout set latestRelease
-git lfs pull --include="latestRelease/**"
-```
-
-ZIP and ZIM files use Git LFS. Normal Git history and LFS storage can retain previous versions. Maintainers can rerun the **Snapshot latest release** workflow on `master` to refresh or repair the current snapshot.
-
 ## Tracked source repositories
 
 - TheSmokeTeam/QaaS.Common.Assertions
@@ -59,7 +45,7 @@ Each source repository CI workflow should:
 
 ## Mirror workflow behavior
 
-`sync-packages.yml` runs:
+`sync-packages.yml` is the only workflow in this repository. It runs:
 
 - a fast validation path on pushes to `master` that touch the mirror workflow or implementation
 - the full mirror sync on manual `workflow_dispatch`

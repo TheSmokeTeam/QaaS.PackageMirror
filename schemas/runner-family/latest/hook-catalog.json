@@ -553,6 +553,17 @@
     },
     {
       "hookKind": "probe",
+      "title": "OsChangeDeploymentEnvVarsAndRestart",
+      "docsSlug": "OsChangeDeploymentEnvVarsAndRestart",
+      "selectorNames": [
+        "OsChangeDeploymentEnvVarsAndRestart"
+      ],
+      "configurationTitle": "OsChangeDeploymentEnvVarsAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/28/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
       "title": "OsChangeStatefulSetEnvVars",
       "docsSlug": "OsChangeStatefulSetEnvVars",
       "selectorNames": [
@@ -560,7 +571,18 @@
       ],
       "configurationTitle": "OsChangeStatefulSetEnvVars",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/28/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/29/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsChangeStatefulSetEnvVarsAndRestart",
+      "docsSlug": "OsChangeStatefulSetEnvVarsAndRestart",
+      "selectorNames": [
+        "OsChangeStatefulSetEnvVarsAndRestart"
+      ],
+      "configurationTitle": "OsChangeStatefulSetEnvVarsAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/30/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -571,7 +593,18 @@
       ],
       "configurationTitle": "OsEditYamlConfigMap",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/29/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/31/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsEditYamlConfigMapAndRestart",
+      "docsSlug": "OsEditYamlConfigMapAndRestart",
+      "selectorNames": [
+        "OsEditYamlConfigMapAndRestart"
+      ],
+      "configurationTitle": "OsEditYamlConfigMapAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/32/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -582,7 +615,18 @@
       ],
       "configurationTitle": "OsExecuteCommandsInContainers",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/30/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/33/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsPatchObjectAndRestart",
+      "docsSlug": "OsPatchObjectAndRestart",
+      "selectorNames": [
+        "OsPatchObjectAndRestart"
+      ],
+      "configurationTitle": "OsPatchObjectAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/34/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -593,7 +637,7 @@
       ],
       "configurationTitle": "OsPodEndpointHealth",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/31/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/35/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -604,7 +648,7 @@
       ],
       "configurationTitle": "OsRestartPods",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/32/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/36/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -615,7 +659,18 @@
       ],
       "configurationTitle": "OsScaleDeploymentPods",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/33/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/37/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsScaleDeploymentPodsAndRestart",
+      "docsSlug": "OsScaleDeploymentPodsAndRestart",
+      "selectorNames": [
+        "OsScaleDeploymentPodsAndRestart"
+      ],
+      "configurationTitle": "OsScaleDeploymentPodsAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/38/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -626,7 +681,18 @@
       ],
       "configurationTitle": "OsScaleStatefulSetPods",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/34/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/39/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsScaleStatefulSetPodsAndRestart",
+      "docsSlug": "OsScaleStatefulSetPodsAndRestart",
+      "selectorNames": [
+        "OsScaleStatefulSetPodsAndRestart"
+      ],
+      "configurationTitle": "OsScaleStatefulSetPodsAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/40/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -637,7 +703,18 @@
       ],
       "configurationTitle": "OsUpdateDeploymentImage",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/35/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/41/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsUpdateDeploymentImageAndRestart",
+      "docsSlug": "OsUpdateDeploymentImageAndRestart",
+      "selectorNames": [
+        "OsUpdateDeploymentImageAndRestart"
+      ],
+      "configurationTitle": "OsUpdateDeploymentImageAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/42/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -648,7 +725,18 @@
       ],
       "configurationTitle": "OsUpdateDeploymentResources",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/36/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/43/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsUpdateDeploymentResourcesAndRestart",
+      "docsSlug": "OsUpdateDeploymentResourcesAndRestart",
+      "selectorNames": [
+        "OsUpdateDeploymentResourcesAndRestart"
+      ],
+      "configurationTitle": "OsUpdateDeploymentResourcesAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/44/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -659,7 +747,18 @@
       ],
       "configurationTitle": "OsUpdateStatefulSetImage",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/37/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/45/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsUpdateStatefulSetImageAndRestart",
+      "docsSlug": "OsUpdateStatefulSetImageAndRestart",
+      "selectorNames": [
+        "OsUpdateStatefulSetImageAndRestart"
+      ],
+      "configurationTitle": "OsUpdateStatefulSetImageAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/46/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -670,7 +769,18 @@
       ],
       "configurationTitle": "OsUpdateStatefulSetResources",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/38/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/47/properties/ProbeConfiguration"
+    },
+    {
+      "hookKind": "probe",
+      "title": "OsUpdateStatefulSetResourcesAndRestart",
+      "docsSlug": "OsUpdateStatefulSetResourcesAndRestart",
+      "selectorNames": [
+        "OsUpdateStatefulSetResourcesAndRestart"
+      ],
+      "configurationTitle": "OsUpdateStatefulSetResourcesAndRestart",
+      "description": null,
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/48/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -681,7 +791,7 @@
       ],
       "configurationTitle": "PostgreSqlDataBaseTablesTruncate",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/39/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/49/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -692,7 +802,7 @@
       ],
       "configurationTitle": "PurgeRabbitMqQueues",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/40/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/50/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -703,7 +813,7 @@
       ],
       "configurationTitle": "UploadRabbitMqDefinitions",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/41/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/51/properties/ProbeConfiguration"
     },
     {
       "hookKind": "probe",
@@ -714,7 +824,7 @@
       ],
       "configurationTitle": "UpsertRabbitMqPermissions",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/42/properties/ProbeConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/Sessions/items/properties/Probes/items/anyOf/52/properties/ProbeConfiguration"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "repository": "TheSmokeTeam/QaaS.Runner",
-  "tag": "4.11.0",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/48511848450",
-  "runId": "48511848450",
+  "tag": "4.11.1",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/49825022929",
+  "runId": "49825022929",
   "packages": [
     {
       "name": "allure.commons",
@@ -470,11 +470,11 @@
     },
     {
       "name": "qaas.framework.configurations",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.executions",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.infrastructure",
@@ -482,19 +482,19 @@
     },
     {
       "name": "qaas.framework.infrastructure",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.policies",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.protocols",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.providers",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.sdk",
@@ -502,7 +502,7 @@
     },
     {
       "name": "qaas.framework.sdk",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.framework.serialization",
@@ -510,7 +510,7 @@
     },
     {
       "name": "qaas.framework.serialization",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     {
       "name": "qaas.mocker.communicationobjects",
@@ -518,23 +518,23 @@
     },
     {
       "name": "qaas.runner",
-      "version": "4.11.0"
+      "version": "4.11.1"
     },
     {
       "name": "qaas.runner.assertions",
-      "version": "4.11.0"
+      "version": "4.11.1"
     },
     {
       "name": "qaas.runner.infrastructure",
-      "version": "4.11.0"
+      "version": "4.11.1"
     },
     {
       "name": "qaas.runner.sessions",
-      "version": "4.11.0"
+      "version": "4.11.1"
     },
     {
       "name": "qaas.runner.storage",
-      "version": "4.11.0"
+      "version": "4.11.1"
     },
     {
       "name": "rabbitmq.client",

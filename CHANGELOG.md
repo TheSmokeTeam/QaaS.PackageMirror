@@ -1,5 +1,63 @@
 # CHANGELOG
 
+## 2026-12-27 15:30:58 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261227-153053
+
+Package Name: qaas.common.generators
+Version: 3.5.7 -> 3.6.0-beta.1
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.configurations
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.executions
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.infrastructure
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.policies
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.protocols
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.providers
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.sdk
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.framework.serialization
+Version: 1.9.1 -> 1.10.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.runner
+Version: 4.11.1 -> 4.12.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.runner.assertions
+Version: 4.11.1 -> 4.12.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.runner.infrastructure
+Version: 4.11.1 -> 4.12.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.runner.sessions
+Version: 4.11.1 -> 4.12.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
+Package Name: qaas.runner.storage
+Version: 4.11.1 -> 4.12.0
+Origin: https://github.com/TheSmokeTeam/QaaS.PackageMirror/actions/runs/52130184692
+
 ## 2026-12-16 15:13:20 UTC | TheSmokeTeam/QaaS.PackageMirror.FullSync | 20261216-151309
 
 Package Name: qaas.framework.configurations

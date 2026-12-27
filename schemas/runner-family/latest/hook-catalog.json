@@ -58,6 +58,17 @@
     },
     {
       "hookKind": "generator",
+      "title": "FromPcap",
+      "docsSlug": "FromPcap",
+      "selectorNames": [
+        "FromPcap"
+      ],
+      "configurationTitle": "FromPcap",
+      "description": "Expands classic PCAP source items into one raw frame per item in file order",
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/5/properties/GeneratorConfiguration"
+    },
+    {
+      "hookKind": "generator",
       "title": "FromS3",
       "docsSlug": "FromS3",
       "selectorNames": [
@@ -65,7 +76,7 @@
       ],
       "configurationTitle": "FromS3",
       "description": "Retrieves data from a configured S3 bucket. \u0060DataSources\u0060: Not used. \u0060SessionData\u0060: Not used.",
-      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/5/properties/GeneratorConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/6/properties/GeneratorConfiguration"
     },
     {
       "hookKind": "generator",
@@ -76,7 +87,7 @@
       ],
       "configurationTitle": "FromSessionDataDataSources",
       "description": null,
-      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/6/properties/GeneratorConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/7/properties/GeneratorConfiguration"
     },
     {
       "hookKind": "generator",
@@ -87,7 +98,7 @@
       ],
       "configurationTitle": "Json",
       "description": "Supports generating data from Json data sources. \u0060DataSources\u0060: Used, should only be a single one and must contain data deserialized into Json (JsonNode). \u0060SessionData\u0060: Passed to used DataSources.",
-      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/7/properties/GeneratorConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/8/properties/GeneratorConfiguration"
     },
     {
       "hookKind": "generator",
@@ -98,7 +109,7 @@
       ],
       "configurationTitle": "JsonSchemaDraft4",
       "description": "Supports generating data from Json (Schema) data sources. \u0060DataSources\u0060: Used, should only be a single one and must  contain data deserialized into Json (JsonNode). \u0060SessionData\u0060: Passed to used DataSources.",
-      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/8/properties/GeneratorConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/9/properties/GeneratorConfiguration"
     },
     {
       "hookKind": "generator",
@@ -109,7 +120,7 @@
       ],
       "configurationTitle": "LettuceFromFileSystem",
       "description": "Retrieves lettuce data from a configured path to a directory in the file system. \u0060DataSources\u0060: Not used. \u0060SessionData\u0060: Not used.",
-      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/9/properties/GeneratorConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/10/properties/GeneratorConfiguration"
     },
     {
       "hookKind": "generator",
@@ -120,7 +131,7 @@
       ],
       "configurationTitle": "Stacking",
       "description": "Supports generating data from multiple DataSources by configured items per generator. \u0060DataSources\u0060: Used. \u0060SessionData\u0060: Passed to used DataSources.",
-      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/10/properties/GeneratorConfiguration"
+      "configurationSchemaJsonPointer": "#/properties/DataSources/items/anyOf/11/properties/GeneratorConfiguration"
     },
     {
       "hookKind": "assertion",

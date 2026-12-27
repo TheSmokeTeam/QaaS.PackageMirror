@@ -43,6 +43,7 @@
                   "FromDataSources",
                   "FromFileSystem",
                   "FromLettuceDataSources",
+                  "FromPcap",
                   "FromS3",
                   "FromSessionDataDataSources",
                   "Json",
@@ -61,6 +62,7 @@
               "FromDataSources",
               "FromFileSystem",
               "FromLettuceDataSources",
+              "FromPcap",
               "FromS3",
               "FromSessionDataDataSources",
               "Json",
@@ -615,6 +617,86 @@
                       "string"
                     ],
                     "description": "The number of items to generate out of the given data sources (If count is bigger than available number of items an exception will be thrown), if no value is given generates the number of items in the given data sources",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "FromPcap",
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "Expands classic PCAP source items into one raw frame per item in file order",
+            "pattern": "\\$\\{.*\\}",
+            "required": [
+              "Generator"
+            ],
+            "properties": {
+              "Generator": {
+                "type": "string",
+                "description": "The name of the generator to use",
+                "enum": [
+                  "FromPcap"
+                ]
+              },
+              "GeneratorConfiguration": {
+                "title": "FromPcap",
+                "type": [
+                  "object",
+                  "string"
+                ],
+                "description": "Expands classic PCAP source items into one raw frame per item in file order",
+                "pattern": "\\$\\{.*\\}",
+                "properties": {
+                  "Count": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "The number of items to generate out of the given data sources (If count is bigger than available number of items an exception will be thrown), if no value is given generates the number of items in the given data sources",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  },
+                  "MaxPacketSize": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "Maximum captured frame size in bytes. Zero means no limit",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  },
+                  "MinPacketSize": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "Minimum captured frame size in bytes",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  },
+                  "Skip": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "Number of matching frames to skip across all files",
                     "format": "int32",
                     "maximum": 2147483647.0,
                     "minimum": 0.0,
@@ -4060,6 +4142,128 @@
                     }
                   }
                 },
+                "Packet": {
+                  "type": [
+                    "object",
+                    "string"
+                  ],
+                  "description": "Captures raw packets from a bench NIC over SSH",
+                  "pattern": "\\$\\{.*\\}",
+                  "required": [
+                    "Host",
+                    "Username",
+                    "CaptureInterface"
+                  ],
+                  "properties": {
+                    "Host": {
+                      "type": "string",
+                      "description": "SSH server hostname or IP address. The Runner uses OpenSSH ssh-keygen to look up its trusted key in ~/.ssh/known_hosts"
+                    },
+                    "Port": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ],
+                      "description": "SSH server port",
+                      "format": "int32",
+                      "default": 22,
+                      "maximum": 65535.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "Username": {
+                      "type": "string",
+                      "description": "SSH username"
+                    },
+                    "Password": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "SSH password, required when PrivateKeyPath is omitted",
+                      "pattern": "^\\s*\\S[\\s\\S]*$"
+                    },
+                    "PrivateKeyPath": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Path to the SSH private key on the Runner",
+                      "pattern": "^\\s*\\S[\\s\\S]*$"
+                    },
+                    "PrivateKeyPassphrase": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "SSH private key passphrase"
+                    },
+                    "OperatingSystem": {
+                      "type": "string",
+                      "description": "Operating system of the machine running the packet tools. Defaults to Linux",
+                      "x-enumNames": [
+                        "Linux",
+                        "Windows"
+                      ],
+                      "enum": [
+                        "Linux",
+                        "Windows"
+                      ]
+                    },
+                    "CommandTimeoutSeconds": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ],
+                      "description": "Timeout in seconds for SSH setup and tool startup",
+                      "format": "int32",
+                      "default": 30,
+                      "maximum": 2147483.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "CaptureInterface": {
+                      "type": "string",
+                      "description": "Network interface to capture from"
+                    },
+                    "DumpcapPath": {
+                      "type": "string",
+                      "description": "Path or command name of dumpcap on the bench",
+                      "default": "dumpcap"
+                    },
+                    "BpfFilter": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "BPF filter applied during capture"
+                    },
+                    "CapturePacketCount": {
+                      "type": [
+                        "integer",
+                        "null",
+                        "string"
+                      ],
+                      "description": "Stop after this many matching packets or when CaptureDurationSeconds expires, whichever comes first",
+                      "format": "int32",
+                      "maximum": 2147483647.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "CaptureDurationSeconds": {
+                      "type": [
+                        "integer",
+                        "null",
+                        "string"
+                      ],
+                      "description": "Maximum capture time in seconds",
+                      "format": "int32",
+                      "maximum": 2147483647.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    }
+                  }
+                },
                 "Deserialize": {
                   "type": [
                     "object",
@@ -6000,6 +6204,153 @@
                         "string"
                       ],
                       "description": "Optional SSH.NET upload buffer size in bytes. When omitted, the client default applies. Tune against file size, server limits and memory.",
+                      "maximum": 2147483647.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    }
+                  }
+                },
+                "Packet": {
+                  "type": [
+                    "object",
+                    "string"
+                  ],
+                  "description": "Replays raw packets through a bench NIC over SSH",
+                  "pattern": "\\$\\{.*\\}",
+                  "required": [
+                    "Host",
+                    "Username",
+                    "TransmitInterface"
+                  ],
+                  "properties": {
+                    "Host": {
+                      "type": "string",
+                      "description": "SSH server hostname or IP address. The Runner uses OpenSSH ssh-keygen to look up its trusted key in ~/.ssh/known_hosts"
+                    },
+                    "Port": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ],
+                      "description": "SSH server port",
+                      "format": "int32",
+                      "default": 22,
+                      "maximum": 65535.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "Username": {
+                      "type": "string",
+                      "description": "SSH username"
+                    },
+                    "Password": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "SSH password, required when PrivateKeyPath is omitted",
+                      "pattern": "^\\s*\\S[\\s\\S]*$"
+                    },
+                    "PrivateKeyPath": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Path to the SSH private key on the Runner",
+                      "pattern": "^\\s*\\S[\\s\\S]*$"
+                    },
+                    "PrivateKeyPassphrase": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "SSH private key passphrase"
+                    },
+                    "OperatingSystem": {
+                      "type": "string",
+                      "description": "Operating system of the machine running the packet tools. Defaults to Linux",
+                      "x-enumNames": [
+                        "Linux",
+                        "Windows"
+                      ],
+                      "enum": [
+                        "Linux",
+                        "Windows"
+                      ]
+                    },
+                    "CommandTimeoutSeconds": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ],
+                      "description": "Timeout in seconds for SSH setup and tool startup",
+                      "format": "int32",
+                      "default": 30,
+                      "maximum": 2147483.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "TransmitInterface": {
+                      "type": "string",
+                      "description": "Network interface to transmit through"
+                    },
+                    "TcpreplayPath": {
+                      "type": "string",
+                      "description": "Path or command name of tcpreplay on the bench",
+                      "default": "tcpreplay"
+                    },
+                    "RemoteTempDirectory": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Directory for temporary replay files. Defaults to /tmp/qaas on Linux and the SSH account's temporary directory on Windows",
+                      "pattern": "^\\s*\\S[\\s\\S]*$"
+                    },
+                    "ReplayRatePacketsPerSecond": {
+                      "type": [
+                        "integer",
+                        "null",
+                        "string"
+                      ],
+                      "description": "Replay rate in packets per second across chunks. When omitted, tcpreplay uses recorded timing within each burst",
+                      "format": "int32",
+                      "maximum": 2147483647.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "BurstPauseMs": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ],
+                      "description": "Minimum pause in milliseconds between bursts",
+                      "format": "int32",
+                      "default": 0,
+                      "maximum": 2147483647.0,
+                      "minimum": 0.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "ReplayPacketCount": {
+                      "type": [
+                        "integer",
+                        "null",
+                        "string"
+                      ],
+                      "description": "Maximum packets to replay across all iterations",
+                      "format": "int32",
+                      "maximum": 2147483647.0,
+                      "minimum": 1.0,
+                      "pattern": "\\$\\{.*\\}"
+                    },
+                    "ReplayDurationSeconds": {
+                      "type": [
+                        "integer",
+                        "null",
+                        "string"
+                      ],
+                      "description": "Maximum replay time in seconds from the first dispatch, including pauses between bursts",
+                      "format": "int32",
                       "maximum": 2147483647.0,
                       "minimum": 1.0,
                       "pattern": "\\$\\{.*\\}"

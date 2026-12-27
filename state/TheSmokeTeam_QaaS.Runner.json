@@ -1,8 +1,9 @@
 {
+  "commit": "58a76111fa5f64d42984df752a0db3a538252be3",
   "repository": "TheSmokeTeam/QaaS.Runner",
-  "tag": "4.11.1",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/49825022929",
-  "runId": "49825022929",
+  "tag": "4.12.0-beta.1",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Runner/actions/runs/52104114765",
+  "runId": "52104114765",
   "packages": [
     {
       "name": "allure.commons",
@@ -91,6 +92,14 @@
     {
       "name": "ibmmqdotnetclient",
       "version": "9.4.5"
+    },
+    {
+      "name": "json.more.net",
+      "version": "3.0.1"
+    },
+    {
+      "name": "jsonpath.net",
+      "version": "3.0.2"
     },
     {
       "name": "jwt",
@@ -465,16 +474,20 @@
       "version": "2.2.8"
     },
     {
+      "name": "qaas.common.generators",
+      "version": "3.6.0-beta.1"
+    },
+    {
       "name": "qaas.framework.configurations",
       "version": "1.6.4"
     },
     {
       "name": "qaas.framework.configurations",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.executions",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.infrastructure",
@@ -482,19 +495,19 @@
     },
     {
       "name": "qaas.framework.infrastructure",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.policies",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.protocols",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.providers",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.sdk",
@@ -502,7 +515,7 @@
     },
     {
       "name": "qaas.framework.sdk",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.serialization",
@@ -510,7 +523,7 @@
     },
     {
       "name": "qaas.framework.serialization",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.mocker.communicationobjects",
@@ -518,23 +531,23 @@
     },
     {
       "name": "qaas.runner",
-      "version": "4.11.1"
+      "version": "4.12.0-beta.1"
     },
     {
       "name": "qaas.runner.assertions",
-      "version": "4.11.1"
+      "version": "4.12.0-beta.1"
     },
     {
       "name": "qaas.runner.infrastructure",
-      "version": "4.11.1"
+      "version": "4.12.0-beta.1"
     },
     {
       "name": "qaas.runner.sessions",
-      "version": "4.11.1"
+      "version": "4.12.0-beta.1"
     },
     {
       "name": "qaas.runner.storage",
-      "version": "4.11.1"
+      "version": "4.12.0-beta.1"
     },
     {
       "name": "rabbitmq.client",

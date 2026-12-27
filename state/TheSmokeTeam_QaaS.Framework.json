@@ -1,8 +1,9 @@
 {
+  "commit": "8779a881ab752f745a48e9baca0b9d7de3b5aef6",
   "repository": "TheSmokeTeam/QaaS.Framework",
-  "tag": "1.9.1",
-  "origin": "https://github.com/TheSmokeTeam/QaaS.Framework/actions/runs/49820895103",
-  "runId": "49820895103",
+  "tag": "1.9.2-beta.1",
+  "origin": "https://github.com/TheSmokeTeam/QaaS.Framework/actions/runs/52100962853",
+  "runId": "52100962853",
   "packages": [
     {
       "name": "autofac",
@@ -458,35 +459,35 @@
     },
     {
       "name": "qaas.framework.configurations",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.executions",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.infrastructure",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.policies",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.protocols",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.providers",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.sdk",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "qaas.framework.serialization",
-      "version": "1.9.1"
+      "version": "1.9.2-beta.1"
     },
     {
       "name": "rabbitmq.client",

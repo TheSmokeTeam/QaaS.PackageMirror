@@ -43,6 +43,7 @@
                   "FromDataSources",
                   "FromFileSystem",
                   "FromLettuceDataSources",
+                  "FromPcap",
                   "FromS3",
                   "FromSessionDataDataSources",
                   "Json",
@@ -61,6 +62,7 @@
               "FromDataSources",
               "FromFileSystem",
               "FromLettuceDataSources",
+              "FromPcap",
               "FromS3",
               "FromSessionDataDataSources",
               "Json",
@@ -615,6 +617,86 @@
                       "string"
                     ],
                     "description": "The number of items to generate out of the given data sources (If count is bigger than available number of items an exception will be thrown), if no value is given generates the number of items in the given data sources",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "FromPcap",
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "Expands classic PCAP source items into one raw frame per item in file order",
+            "pattern": "\\$\\{.*\\}",
+            "required": [
+              "Generator"
+            ],
+            "properties": {
+              "Generator": {
+                "type": "string",
+                "description": "The name of the generator to use",
+                "enum": [
+                  "FromPcap"
+                ]
+              },
+              "GeneratorConfiguration": {
+                "title": "FromPcap",
+                "type": [
+                  "object",
+                  "string"
+                ],
+                "description": "Expands classic PCAP source items into one raw frame per item in file order",
+                "pattern": "\\$\\{.*\\}",
+                "properties": {
+                  "Count": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "The number of items to generate out of the given data sources (If count is bigger than available number of items an exception will be thrown), if no value is given generates the number of items in the given data sources",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  },
+                  "MaxPacketSize": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "Maximum captured frame size in bytes. Zero means no limit",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  },
+                  "MinPacketSize": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "Minimum captured frame size in bytes",
+                    "format": "int32",
+                    "maximum": 2147483647.0,
+                    "minimum": 0.0,
+                    "pattern": "\\$\\{.*\\}"
+                  },
+                  "Skip": {
+                    "type": [
+                      "integer",
+                      "null",
+                      "string"
+                    ],
+                    "description": "Number of matching frames to skip across all files",
                     "format": "int32",
                     "maximum": 2147483647.0,
                     "minimum": 0.0,

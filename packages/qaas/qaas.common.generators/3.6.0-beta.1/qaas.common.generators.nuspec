@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>QaaS.Common.Generators</id>
+    <version>3.6.0-beta.1</version>
+    <authors>SmokeTeam</authors>
+    <readme>README.md</readme>
+    <description>Common generators for QaaS test workflows.</description>
+    <repository type="git" url="https://github.com/TheSmokeTeam/QaaS.Common.Generators" commit="64b8e059bce6a4d3fe52995f9f86e55a15dca582" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="JsonPath.Net" version="3.0.2" exclude="Build,Analyzers" />
+        <dependency id="QaaS.Framework.Configurations" version="1.9.2-beta.1" exclude="Build,Analyzers" />
+        <dependency id="QaaS.Framework.Protocols" version="1.9.2-beta.1" exclude="Build,Analyzers" />
+        <dependency id="QaaS.Framework.SDK" version="1.9.2-beta.1" exclude="Build,Analyzers" />
+        <dependency id="QaaS.Framework.Serialization" version="1.9.2-beta.1" exclude="Build,Analyzers" />
+        <dependency id="System.IO.Abstractions" version="22.1.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>
